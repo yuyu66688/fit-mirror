@@ -267,5 +267,45 @@ git push
 ## 十二、相关链接
 
 - Gitee 仓库：https://gitee.com/yuyu_666/fit-mirror
+- GitHub 仓库：https://github.com/15170719135/fit-mirror
 - 项目 README：仓库根目录 `README.md`
 - 快照说明：`fitMirror-backend/seed/snapshot/README.md`
+
+---
+
+## 十三、同时推送到 GitHub
+
+Gitee 已作为 `origin`，GitHub 建议单独加为 `github` 远程：
+
+```powershell
+cd D:\Project\python\fitMirror
+
+# 添加 GitHub 远程（只需一次）
+git remote add github https://github.com/15170719135/fit-mirror.git
+
+# 推送到 GitHub（需登录，见下方说明）
+git push -u github main
+```
+
+### GitHub 登录说明
+
+GitHub 已不支持账号密码推送，需使用 **Personal Access Token (PAT)**：
+
+1. 打开 GitHub → Settings → Developer settings → Personal access tokens
+2. 生成 Token，勾选 `repo` 权限
+3. 执行 `git push -u github main` 时：
+   - **Username**：你的 GitHub 用户名
+   - **Password**：粘贴 Token（不是登录密码）
+
+### 日常双端同步
+
+```powershell
+git push origin main    # Gitee
+git push github main    # GitHub
+```
+
+或一次推两个：
+
+```powershell
+git push origin main; git push github main
+```

@@ -228,6 +228,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 ```bash
 git clone https://gitee.com/yuyu_666/fit-mirror.git fitMirror
+# 或 GitHub: git clone https://github.com/15170719135/fit-mirror.git fitMirror
 cd fitMirror
 ```
 
