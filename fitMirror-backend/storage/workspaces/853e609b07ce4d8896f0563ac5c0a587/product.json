@@ -1,0 +1,27 @@
+{
+  "product_name": "BE YOURSELF 托特包",
+  "category": "包袋/手袋",
+  "materials": [
+    "帆布"
+  ],
+  "colors": [
+    "#F5F5E6"
+  ],
+  "structure": [
+    "托特包结构",
+    "双肩带",
+    "前袋",
+    "底部加固"
+  ],
+  "visible_features": [
+    "正面印有 'BE YOURSELF' 字样",
+    "侧边小标签",
+    "简洁线条设计",
+    "宽肩带",
+    "开口式主仓"
+  ],
+  "constraints": [
+    "do not modify product shape",
+    "do not change colors"
+  ]
+}

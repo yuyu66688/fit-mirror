@@ -13,8 +13,6 @@
 # ── Backend (fitMirror-backend) ──
 fitMirror-backend/.venv/
 fitMirror-backend/.env
-fitMirror-backend/storage/
-fitMirror-backend/output/
 fitMirror-backend/*.db
 fitMirror-backend/**/*.db
 fitMirror-backend/**/__pycache__/
@@ -22,6 +20,9 @@ fitMirror-backend/**/*.pyc
 fitMirror-backend/.pytest_cache/
 fitMirror-backend/.mypy_cache/
 fitMirror-backend/.ruff_cache/
+# storage/ 随仓库提供演示数据；仅忽略运行时临时文件
+fitMirror-backend/storage/**/*.tmp
+fitMirror-backend/storage/**/*.log
 
 # ── Legacy ──
 backend/

@@ -1,0 +1,14 @@
+{
+  "product_name": "Top",
+  "category": "女装/上衣",
+  "materials": [],
+  "colors": [
+    "#B8A681"
+  ],
+  "structure": [],
+  "visible_features": [],
+  "constraints": [
+    "do not modify product shape",
+    "do not change colors"
+  ]
+}

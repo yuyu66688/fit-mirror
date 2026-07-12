@@ -1,0 +1,265 @@
+{
+  "stage1:b92bd87600bab167fb93a5a0a55a6057": {
+    "product_name": "男士牛仔裤",
+    "category": "男装/裤装",
+    "materials": [
+      "棉",
+      "牛仔布"
+    ],
+    "colors": [
+      "#1A365D"
+    ],
+    "structure": [
+      "高腰设计",
+      "直筒裤型",
+      "五袋结构",
+      "金属纽扣",
+      "拉链闭合"
+    ],
+    "visible_features": [
+      "深蓝色水洗效果",
+      "后袋缝线装饰",
+      "裤脚毛边处理",
+      "模特穿着展示",
+      "正面与侧面双视角展示"
+    ],
+    "constraints": [
+      "do not modify product shape",
+      "do not change colors"
+    ]
+  },
+  "stage2:774e2f1bdf0666e1304c8da6fcbc2476": {
+    "core_selling_point": "经典高腰直筒剪裁结合复古水洗工艺，兼顾舒适版型与百搭质感",
+    "pain_points": [
+      "传统牛仔裤束缚感强",
+      "洗后易变形褪色",
+      "常规版型难以修饰腿型"
+    ],
+    "benefits": [
+      "高腰设计优化身材比例",
+      "棉混纺材质提升透气性",
+      "直筒裤型适配多种腿型",
+      "金属配件增强耐用性"
+    ],
+    "usage_scenarios": [
+      "日常通勤休闲搭配",
+      "周末户外轻运动",
+      "四季叠穿基础单品"
+    ],
+    "steps": [
+      "选择标准尺码确保腰部贴合",
+      "搭配简约衬衫或针织衫",
+      "冷水手洗保持水洗效果",
+      "悬挂晾干避免暴晒"
+    ],
+    "comparison_points": [
+      "对比普通牛仔：+30%活动空间",
+      "对比快时尚款：2年不变形承诺",
+      "对比潮牌设计：降低50%搭配难度"
+    ],
+    "trust_elements": [
+      "SGS面料安全认证",
+      "10万+真实买家秀",
+      "365天版型保障计划",
+      "环保染色工艺公示"
+    ]
+  },
+  "stage3:v8:hero:15666c5b5356302db24495f64adc77b3": {
+    "H1": {
+      "size": "1024x1024",
+      "objective": "主图定妆，纯净背景突出产品质感与主体，获取最高点击率",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 男装/裤装 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5500K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5500K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. 场景为纯白摄影棚背景，顶部中央必须预留200×100px空白区域用于平台价格叠加。构图要求产品占比38%，画面留白≥45%。采用front 3/4角度拍摄，完整展示牛仔裤正面轮廓、高腰设计与金属纽扣细节。画面左下侧配置信息层级：核心承诺「经典高腰直筒剪裁」以#2D2D2D 28pt Didot字体呈现，关键证据「棉混纺透气不束缚」搭配细线图标与标签以#7A9E7E 16pt SF Pro Display字体标注。若出现模特，需保持九头身比例，自然站立于产品侧后方。Do NOT add: props, hands, watermarks, fake logos, extra text, decorations, gradient backgrounds.",
+      "camera": "Canon EOS R5, 85mm f/1.2, front 3/4 angle, eye-level framing",
+      "lighting": "5500K neutral-cool studio lighting, soft diffused fill, consistent shadow direction",
+      "composition": "产品占比38%，留白≥45%，front 3/4全貌构图，顶部200×100px价格区留空",
+      "background": "#FFFFFF 纯净无纹理摄影棚白底",
+      "color_control": [
+        "#FFFFFF",
+        "#F5F0EB"
+      ]
+    },
+    "H2": {
+      "size": "1024x1024",
+      "objective": "主图副视角，45度角展示结构与材质细节，强化工艺信任",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 男装/裤装 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5500K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5500K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. 场景为纯白摄影棚背景，顶部中央必须预留200×100px空白区域用于平台价格叠加。构图要求产品占比28%，画面留白≥45%。采用side 90° profile角度拍摄，垂直剖面展示直筒裤型线条与后袋缝线装饰。画面右下侧配置信息层级：核心承诺「复古水洗工艺」以#2D2D2D 28pt Didot字体呈现，关键证据「五袋结构精准贴合」搭配细线图标与标签以#7A9E7E 16pt SF Pro Display字体标注。产品表面呈现可见面料纹理与自然光影过渡。Do NOT add: props, hands, watermarks, fake logos, extra text, decorations, gradient backgrounds.",
+      "camera": "Canon EOS R5, 85mm f/1.2, side 90° profile angle, vertical alignment",
+      "lighting": "5500K neutral-cool studio lighting, directional soft light highlighting fabric texture",
+      "composition": "产品占比28%，留白≥45%，side 90° profile中景构图，顶部200×100px价格区留空",
+      "background": "#FFFFFF 纯净无纹理摄影棚白底",
+      "color_control": [
+        "#FFFFFF",
+        "#F5F1E8"
+      ]
+    },
+    "H3": {
+      "size": "1024x1024",
+      "objective": "主图场景上身，体现真实尺度与穿搭效果，增强代入感",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 男装/裤装 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5500K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5500K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. 场景为极简居家环境，浅米色地板(#F5F1E8)自然过渡至白色背景墙，顶部中央必须预留200×100px空白区域用于平台价格叠加。构图要求模特与产品整体占比22%，画面留白≥50%。采用low angle looking up (heroic)角度仰拍，拉长腿部视觉比例。模特为28岁男性，严格保持1:9九头身比例，头部约占全身高1/9，面部完整可见，皮肤保留自然毛孔与细微纹理，表情略带不对称自然感，NOT retouched, NOT AI-generated look。画面左侧配置信息层级：核心承诺「通勤休闲百搭款」以#2D2D2D 28pt Didot字体呈现，关键证据「修饰腿型不紧绷」搭配细线图标与标签以#7A9E7E 16pt SF Pro Display字体标注。Do NOT add: props, hands, watermarks, fake logos, extra text, decorations, gradient backgrounds.",
+      "camera": "Canon EOS R5, 85mm f/1.2, low angle looking up, full body frame",
+      "lighting": "5500K neutral-cool studio lighting, balanced ambient fill simulating window light",
+      "composition": "模特与产品占比22%，留白≥50%，low angle仰视全身构图，顶部200×100px价格区留空",
+      "background": "#FFFFFF 背景墙过渡至 #F5F1E8 浅米色居家地面",
+      "color_control": [
+        "#FFFFFF",
+        "#F5F1E8"
+      ]
+    },
+    "H4": {
+      "size": "1024x1024",
+      "objective": "主图卖点特写，核心功能/工艺/面料可视化，强化品质感知",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 男装/裤装 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5500K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5500K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. 场景为纯白摄影棚背景，顶部中央必须预留200×100px空白区域用于平台价格叠加。构图要求产品占比58%，画面留白≥40%。采用overhead 90° top-down角度俯拍，聚焦面料编织肌理、金属纽扣细节与裤脚毛边处理。画面右侧配置信息层级：核心承诺「10万+买家口碑之选」以#2D2D2D 28pt Didot字体呈现，关键证据「SGS面料安全认证」搭配细线图标与标签以#7A9E7E 16pt SF Pro Display字体标注。光线均匀柔和，凸显棉质混纺的自然光泽与厚度层次。Do NOT add: props, hands, watermarks, fake logos, extra text, decorations, gradient backgrounds.",
+      "camera": "Macro lens setup, overhead 90° top-down, direct vertical axis",
+      "lighting": "5500K neutral-cool studio lighting, diffused top illumination to reveal texture without glare",
+      "composition": "产品占比58%，留白≥40%，overhead 90°俯视微距构图，顶部200×100px价格区留空",
+      "background": "#FFFFFF 纯净无纹理摄影棚白底",
+      "color_control": [
+        "#FFFFFF",
+        "#F5F0EB"
+      ]
+    },
+    "H5": {
+      "size": "1024x1024",
+      "objective": "主图SKU陈列，多角度/配色组合展示丰富度，促进多件转化",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 男装/裤装 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5500K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5500K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. 场景为纯白摄影棚背景，顶部中央必须预留200×100px空白区域用于平台价格叠加。构图要求整体产品陈列占比65%，画面留白≥35%。采用rear 45° angled角度拍摄，平铺或立架展示不同尺码/水洗深浅的款式组合。画面底部居中配置信息层级：核心承诺「多尺码版型库」以#2D2D2D 28pt Didot字体呈现，关键证据「365天版型保障」搭配细线图标与标签以#7A9E7E 16pt SF Pro Display字体标注。布局采用干净网格对齐，间距统一。Do NOT add: props, hands, watermarks, fake logos, extra text, decorations, gradient backgrounds.",
+      "camera": "Standard portrait lens, rear 45° angled, slightly elevated perspective",
+      "lighting": "5500K neutral-cool studio lighting, even flat illumination for accurate color rendering",
+      "composition": "整体产品占比65%，留白≥35%，rear 45°全景陈列构图，顶部200×100px价格区留空",
+      "background": "#FFFFFF 纯净无纹理摄影棚白底",
+      "color_control": [
+        "#FFFFFF",
+        "#F5F1E8"
+      ]
+    },
+    "D1": {
+      "size": "1024x1536",
+      "objective": "详情首屏氛围承接，建立品牌调性与核心价值主张",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 男装/裤装 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5500K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5500K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. E-commerce infographic brand intro. 场景为浅米色渐变影棚(#F5F0EB)，营造高级居家氛围。构图要求产品占比28%，画面留白≥48%。采用front 3/4角度拍摄，产品居中偏下。信息图布局：顶部大标题「高腰直筒·复古水洗」以#2D2D2D 40pt Didot字体呈现；中部横向排列4个细线图标(透气/修身/耐穿/环保)，下方配标签文字以#7A9E7E 14pt SF Pro Display字体标注；底部副标题「兼顾舒适版型与百搭质感」以#1A1A1A 20pt字体补充。网格对齐，圆角矩形信息框(#FFFFFF 8px半径)。Do NOT add: props, hands, watermarks, fake logos, extra text, decorations, gradient backgrounds.",
+      "camera": "Canon EOS R5, 85mm f/1.2, front 3/4 angle, centered composition",
+      "lighting": "5500K neutral-cool studio lighting, soft wrap-around fill for smooth tonal transition",
+      "composition": "产品占比28%，留白≥48%，front 3/4全貌构图，顶部信息区留足呼吸空间",
+      "background": "#F5F0EB 浅米色平滑过渡背景",
+      "color_control": [
+        "#F5F0EB",
+        "#FFFFFF"
+      ]
+    },
+    "D2": {
+      "size": "1024x1536",
+      "objective": "详情卖点1，左产品右利益列表，双栏结构化传达核心价值",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 男装/裤装 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5500K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5500K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. E-commerce infographic feature breakdown. 场景回归纯白摄影棚(#FFFFFF)，强调专业与洁净。构图要求产品占比28%，画面留白≥48%。采用elevated overhead 45°角度拍摄，产品置于画面左侧三分之一处。右侧为双栏信息图布局：第一栏标题「高腰设计优化身材比例」配向上箭头图标，第二栏标题「棉混纺材质提升透气性」配风叶图标，正文使用#2D2D2D 16pt SF Pro Display字体，关键数据用#8B6F47加粗。圆角标签框(#FFFFFF)悬浮排版。Do NOT add: props, hands, watermarks, fake logos, extra text, decorations, gradient backgrounds.",
+      "camera": "Canon EOS R5, 85mm f/1.2, elevated overhead 45°, rule of thirds placement",
+      "lighting": "5500K neutral-cool studio lighting, crisp edge definition with soft drop shadow",
+      "composition": "产品占比28%，留白≥48%，elevated overhead 45°中景构图，右侧留白排布信息图",
+      "background": "#FFFFFF 纯净无纹理摄影棚白底",
+      "color_control": [
+        "#FFFFFF",
+        "#F5F0EB"
+      ]
+    },
+    "D3": {
+      "size": "1024x1536",
+      "objective": "详情卖点2，材质工艺微距特写+标注圆+信任徽章，建立品质信任",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 男装/裤装 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5500K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5500K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. E-commerce infographic macro detail. 场景采用浅米色背景(#F5F1E8)，突出天然纤维质感。构图要求产品占比58%，画面留白≥40%。采用macro close-up角度拍摄，聚焦牛仔布经纬交织纹理与后袋双针车线。画面叠加半透明圆形标注框(#FFFFFF 80% opacity)指向关键工艺节点，旁注「精密走线抗撕裂」以#2D2D2D 14pt SF Pro Display字体呈现。右下角配置信任徽章组(SGS认证/环保染色/质检合格)，采用细线描边风格。Do NOT add: props, hands, watermarks, fake logos, extra text, decorations, gradient backgrounds.",
+      "camera": "Macro lens, macro close-up, extreme focus on textile weave and stitching",
+      "lighting": "5500K neutral-cool studio lighting, raking light to emphasize surface relief and thread depth",
+      "composition": "产品占比58%，留白≥40%，macro close-up微距构图，局部放大工艺细节",
+      "background": "#F5F1E8 浅米色哑光背景",
+      "color_control": [
+        "#F5F1E8",
+        "#FFFFFF"
+      ]
+    },
+    "D4": {
+      "size": "1024x1536",
+      "objective": "详情结构拆解，爆炸图展示内部构造/分层，体现工程化做工",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 男装/裤装 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5500K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5500K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. E-commerce infographic exploded view. 场景为纯白摄影棚(#FFFFFF)，确保技术图纸般清晰。构图要求产品占比48%，画面留白≥45%。采用side 90° profile角度拍摄，呈现裤子侧面剖视/爆炸分层效果。拉链闭合层、内衬加固层、外部丹宁层按逻辑顺序分离悬浮，连接虚线引导视线。每层旁标注「YKK金属拉链」「腰部立体剪裁」「斜纹丹宁布」等文字，使用#2D2D2D 14pt SF Pro Display字体。布局遵循严格网格系统。Do NOT add: props, hands, watermarks, fake logos, extra text, decorations, gradient backgrounds.",
+      "camera": "Canon EOS R5, 85mm f/1.2, side 90° profile, technical diagram composition",
+      "lighting": "5500K neutral-cool studio lighting, high-key even illumination for schematic clarity",
+      "composition": "产品占比48%，留白≥45%，side 90° profile中景构图，分层悬浮排版",
+      "background": "#FFFFFF 纯净无纹理摄影棚白底",
+      "color_control": [
+        "#FFFFFF",
+        "#F5F0EB"
+      ]
+    },
+    "D5": {
+      "size": "1024x1536",
+      "objective": "详情场景1，日常通勤休闲搭配，三行场景卡布局强化代入感",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 男装/裤装 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5500K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5500K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. E-commerce infographic lifestyle scenario 1. 场景设定为现代简约居家客厅一角，浅灰木地板与白色墙面交接，顶部中央预留200×100px空白区域用于平台价格叠加（适配主图规范延伸）。构图要求模特与产品整体占比22%，画面留白≥50%。采用high 45° looking down角度俯拍，模特坐姿放松，双腿自然交叠展示直筒垂坠感。模特为28岁男性，1:9九头身比例，面部清晰可见，皮肤保留自然纹理，NOT retouched, NOT AI-generated look。画面下方并列三张圆角矩形场景卡(#FFFFFF 8px半径)，分别标注「通勤通勤不束缚」「周末轻运动自如」「四季叠穿基础款」，文字使用#2D2D2D 16pt Didot/14pt SF Pro Display。Do NOT add: props, hands, watermarks, fake logos, extra text, decorations, gradient backgrounds.",
+      "camera": "Canon EOS R5, 85mm f/1.2, high 45° looking down, candid seated pose",
+      "lighting": "5500K neutral-cool studio lighting, soft natural simulation from left window source",
+      "composition": "模特与产品占比22%，留白≥50%，high 45°俯视全身构图，底部三栏场景卡",
+      "background": "#FFFFFF 墙面过渡至 #F5F1E8 浅木色地面",
+      "color_control": [
+        "#FFFFFF",
+        "#F5F1E8"
+      ]
+    },
+    "D6": {
+      "size": "1024x1536",
+      "objective": "详情场景2，户外轻运动/居家休闲场景，强化动态代入感",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 男装/裤装 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5500K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5500K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. E-commerce infographic lifestyle scenario 2. 场景为明亮居家阳台/露台区域，白色栏杆与绿植虚化背景，营造通透呼吸感。构图要求模特与产品整体占比22%，画面留白≥50%。采用low angle looking up角度仰拍，模特单腿微屈呈动态站立姿势，展现裤装活动余量。模特严格保持1:9头身比，面部完整，自然微汗质感，NOT retouched, NOT AI-generated look。画面右侧纵向排列场景标签卡片「高弹不勒腰」「久坐不起褶」「机洗不变形」，采用#F5F0EB底色与#7A9E7E图标点缀。Do NOT add: props, hands, watermarks, fake logos, extra text, decorations, gradient backgrounds.",
+      "camera": "Canon EOS R5, 85mm f/1.2, low angle looking up, dynamic stance framing",
+      "lighting": "5500K neutral-cool studio lighting, bright key light with subtle rim highlight on denim",
+      "composition": "模特与产品占比22%，留白≥50%，low angle仰视全身构图，右侧标签卡片阵列",
+      "background": "#FFFFFF 栏杆与虚化绿植背景融合",
+      "color_control": [
+        "#FFFFFF",
+        "#F5F0EB"
+      ]
+    },
+    "D7": {
+      "size": "1024x1536",
+      "objective": "详情对比，痛点→解决左右/上下对比布局，直观呈现升级优势",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 男装/裤装 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5500K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5500K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. E-commerce infographic before/after comparison. 场景采用分割式构图，左侧背景#F5F1E8代表旧款痛点，右侧背景#FFFFFF代表本款解决方案，中间以细线分隔。构图要求产品占比32%，画面留白≥48%。采用front 3/4 (before) and side profile (after)角度并置。左侧展示传统牛仔裤紧绷褶皱状态，标注「常规版型束缚感强」；右侧展示本产品高腰直筒宽松垂坠状态，标注「+30%活动空间」。对比区域上方配置核心承诺「告别勒腹起褶」以#2D2D2D 28pt Didot字体居中。底部行动指令「立即体验升级」以#8B6F47 16pt SF Pro Display字体呈现。Do NOT add: props, hands, watermarks, fake logos, extra text, decorations, gradient backgrounds.",
+      "camera": "Canon EOS R5, 85mm f/1.2, split frame composition, front 3/4 vs side profile",
+      "lighting": "5500K neutral-cool studio lighting, identical exposure settings for both sides for accurate comparison",
+      "composition": "产品占比32%，留白≥48%，前后对比并排构图，中心标题统领全局",
+      "background": "左侧 #F5F1E8 / 右侧 #FFFFFF 双色分割背景",
+      "color_control": [
+        "#F5F1E8",
+        "#FFFFFF"
+      ]
+    },
+    "D8": {
+      "size": "1024x1536",
+      "objective": "详情信任，包装/做工/质检展示+微距细节+信任徽章，促成决策闭环",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 男装/裤装 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5500K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5500K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. E-commerce infographic trust & quality assurance. 场景为极简白色工作台(#FFFFFF)，搭配浅灰质检垫板。构图要求产品占比42%，画面留白≥45%。采用macro close-up on details角度拍摄，聚焦吊牌防伪码、缝纫线迹收口与独立防尘包装封口。画面右侧垂直排列信任徽章矩阵：「SGS面料安全认证」「10万+真实买家秀」「365天版型保障计划」「环保染色工艺公示」，每个徽章配2px细线图标与#7A9E7E标签文字。顶部标题「严苛品控 放心穿着」以#2D2D2D 28pt Didot字体呈现。Do NOT add: props, hands, watermarks, fake logos, extra text, decorations, gradient backgrounds.",
+      "camera": "Macro lens, macro close-up on details, shallow depth of field focusing on tags and seams",
+      "lighting": "5500K neutral-cool studio lighting, focused beam on certification labels and stitch precision",
+      "composition": "产品占比42%，留白≥45%，macro close-up微距构图，右侧信任徽章矩阵排版",
+      "background": "#FFFFFF 极简白色工作台",
+      "color_control": [
+        "#FFFFFF",
+        "#F5F0EB"
+      ]
+    },
+    "D9": {
+      "size": "1024x1536",
+      "objective": "详情CTA转化页，标题+产品+卖点徽章+CTA按钮，完成购买引导",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 男装/裤装 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5500K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5500K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. E-commerce infographic conversion CTA. 场景回归纯白摄影棚(#FFFFFF)，顶部中央预留200×100px空白区域用于平台价格叠加。构图要求产品占比32%，画面留白≥48%。采用front 3/4角度拍摄，产品居中偏上，下方留出充足操作区。画面中下部配置核心标题「经典版型 即刻拥有」以#2D2D2D 32pt Didot字体呈现；其下横向排列3个卖点徽章(高性价比/极速发货/无忧退换)，采用#F5F0EB底色与#8B6F47图标；最底部配置行动指令按钮样式区域「立即下单」以#2D2D2D 20pt SF Pro Display字体居中，外框#8B6F47 2px描边。整体布局符合电商转化页黄金视线流。Do NOT add: props, hands, watermarks, fake logos, extra text, decorations, gradient backgrounds.",
+      "camera": "Canon EOS R5, 85mm f/1.2, front 3/4 angle, centered hero framing",
+      "lighting": "5500K neutral-cool studio lighting, balanced even light ensuring button/CTA legibility",
+      "composition": "产品占比32%，留白≥48%，front 3/4全貌构图，底部CTA转化区布局",
+      "background": "#FFFFFF 纯净无纹理摄影棚白底",
+      "color_control": [
+        "#FFFFFF",
+        "#F5F0EB"
+      ]
+    }
+  }
+}

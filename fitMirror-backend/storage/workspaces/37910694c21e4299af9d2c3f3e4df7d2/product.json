@@ -1,0 +1,14 @@
+{
+  "product_name": "Bag",
+  "category": "包袋/手袋",
+  "materials": [],
+  "colors": [
+    "#8B7355"
+  ],
+  "structure": [],
+  "visible_features": [],
+  "constraints": [
+    "do not modify product shape",
+    "do not change colors"
+  ]
+}

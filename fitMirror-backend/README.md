@@ -12,7 +12,11 @@ uv sync
 cp .env.example .env   # 配置 MYSQL_* 与 LLM Key
 
 # 首次：建表并导入演示数据（需 MySQL 已启动）
-uv run python scripts/init_mysql.py
+# 推荐 — 完整演示环境（含客服会话、出图记录，配合仓库 storage/）:
+uv run python scripts/restore_demo_environment.py
+
+# 或 — 仅基础 SKU + 知识库:
+# uv run python scripts/init_mysql.py
 
 # 启动 API
 uv run uvicorn main:app --host 127.0.0.1 --port 8000 --reload

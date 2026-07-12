@@ -1,0 +1,157 @@
+{
+  "H1": {
+    "size": "1024x1024",
+    "objective": "主图: 纯净背景产品正面定妆图, 强调质感与主体, 最高点击吸引力",
+    "style": "ecommerce commercial photography",
+    "prompt": "Campaign Style Lock: consistent premium 女装/连衣裙 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. Clean studio environment with pure #FFFFFF backdrop. Product positioned centrally at 38% frame coverage. Top center 200×100px area kept empty for platform price overlay. Soft diffused box lighting minimizes harsh shadows, emphasizing fabric drape and square neckline structure. Composition maintains ≥45% negative space around subject. Do NOT add: props, hands, watermarks, fake logos, extra text, decorations, gradient backgrounds.",
+    "camera": "Canon EOS R5 85mm f/1.2, front 3/4 angle, full shot framing",
+    "lighting": "5600K neutral-cool studio softbox, even fill, 45° key light",
+    "composition": "Product 38%, Whitespace ≥45%, centered balance with top clearance",
+    "background": "#FFFFFF seamless paper cyclorama",
+    "color_control": [
+      "#FFFFFF",
+      "#D4AF37"
+    ],
+    "product_lock_rules": [
+      "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    ],
+    "style_lock": "Campaign Style Lock: consistent premium 女装/连衣裙 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes.",
+    "language": "中文",
+    "model_attrs": "亚洲女性, 25岁, 身高165cm, 体重55kg, 大胸丰满翘臀身材",
+    "negative_constraints": [
+      "no extra props, hands, or decorative objects",
+      "no watermarks, fake logos, or extra text",
+      "no gradient backgrounds unless specified",
+      "no sci-fi or fantasy elements"
+    ],
+    "product_ratio": "35-40%",
+    "whitespace_pct": "45%",
+    "angle": "front 3/4",
+    "shot_size": "full shot",
+    "is_infographic": false
+  },
+  "H2": {
+    "size": "1024x1024",
+    "objective": "主图: 产品 45 度角展示结构与材质细节",
+    "style": "ecommerce commercial photography",
+    "prompt": "Campaign Style Lock: consistent premium 女装/连衣裙 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. Pure #FFFFFF studio setting. Product occupies 28% of frame, placed slightly off-center to highlight side profile and A-line hem silhouette. Top center 200×100px area kept empty for platform price overlay. Directional 5600K lighting casts subtle contour shadows to reveal fabric texture and strap construction. Composition enforces ≥45% breathing room. Do NOT add: props, hands, watermarks, fake logos, extra text, decorations, gradient backgrounds.",
+    "camera": "Canon EOS R5 85mm f/1.2, side 90° profile, medium shot",
+    "lighting": "5600K directional softbox with slight rim light, high CRI",
+    "composition": "Product 28%, Whitespace ≥45%, rule of thirds alignment",
+    "background": "#FFFFFF seamless backdrop",
+    "color_control": [
+      "#FFFFFF",
+      "#D4AF37"
+    ],
+    "product_lock_rules": [
+      "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    ],
+    "style_lock": "Campaign Style Lock: consistent premium 女装/连衣裙 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes.",
+    "language": "中文",
+    "model_attrs": "亚洲女性, 25岁, 身高165cm, 体重55kg, 大胸丰满翘臀身材",
+    "negative_constraints": [
+      "no extra props, hands, or decorative objects",
+      "no watermarks, fake logos, or extra text",
+      "no gradient backgrounds unless specified",
+      "no sci-fi or fantasy elements"
+    ],
+    "product_ratio": "25-30%",
+    "whitespace_pct": "45%",
+    "angle": "side 90° profile",
+    "shot_size": "medium shot",
+    "is_infographic": false
+  },
+  "H3": {
+    "size": "1024x1024",
+    "objective": "主图: 模特/场景上身或使用状态, 体现真实尺度与穿搭/使用效果",
+    "style": "ecommerce commercial photography",
+    "prompt": "Campaign Style Lock: consistent premium 女装/连衣裙 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. Minimalist residential living room corner staged with #F5F0EB textured rug and sheer linen curtains. Female model (age ~25, 1:9 head-to-body ratio, natural skin texture including pores/fine lines, asymmetric relaxed smile, NOT retouched, NOT AI-generated look) wears product standing naturally. Product covers 22% of frame. Low angle looking up creates heroic posture. Top center 200×100px area kept empty for platform price overlay. Soft window-mimicking 5600K daylight fills scene. Composition reserves ≥50% negative space. Do NOT add: props, hands, watermarks, fake logos, extra text, decorations, gradient backgrounds.",
+    "camera": "Canon EOS R5 85mm f/1.2, low angle looking up, full shot",
+    "lighting": "5600K simulated natural window light, soft fill panel",
+    "composition": "Product 22%, Model 25%, Whitespace ≥50%",
+    "background": "#F5F0EB interior wall and rug blend",
+    "color_control": [
+      "#F5F0EB",
+      "#D4AF37"
+    ],
+    "product_lock_rules": [
+      "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    ],
+    "style_lock": "Campaign Style Lock: consistent premium 女装/连衣裙 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes.",
+    "language": "中文",
+    "model_attrs": "亚洲女性, 25岁, 身高165cm, 体重55kg, 大胸丰满翘臀身材",
+    "negative_constraints": [
+      "no extra props, hands, or decorative objects",
+      "no watermarks, fake logos, or extra text",
+      "no gradient backgrounds unless specified",
+      "no sci-fi or fantasy elements"
+    ],
+    "product_ratio": "20-25%",
+    "whitespace_pct": "50%",
+    "angle": "low angle looking up (heroic)",
+    "shot_size": "full shot",
+    "is_infographic": false
+  },
+  "H4": {
+    "size": "1024x1024",
+    "objective": "主图: 核心卖点视觉化特写 (功能/工艺/面料)",
+    "style": "ecommerce commercial photography",
+    "prompt": "Campaign Style Lock: consistent premium 女装/连衣裙 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. Flat lay arrangement on pristine #FFFFFF surface. Product laid flat showcasing front pleats and drape, occupying 58% of frame. Top center 200×100px area kept empty for platform price overlay. Direct overhead 5600K lighting eliminates directional shadows, highlighting fabric weave and stitching precision. Composition allows ≥40% surrounding whitespace. Do NOT add: props, hands, watermarks, fake logos, extra text, decorations, gradient backgrounds.",
+    "camera": "Canon EOS R5 85mm f/1.2, overhead 90° top-down, macro close-up focus on chest pleats",
+    "lighting": "5600K overhead soft panel, shadowless cross-lighting",
+    "composition": "Product 58%, Whitespace ≥40%",
+    "background": "#FFFFFF matte surface",
+    "color_control": [
+      "#FFFFFF",
+      "#D4AF37"
+    ],
+    "product_lock_rules": [
+      "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    ],
+    "style_lock": "Campaign Style Lock: consistent premium 女装/连衣裙 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes.",
+    "language": "中文",
+    "model_attrs": "亚洲女性, 25岁, 身高165cm, 体重55kg, 大胸丰满翘臀身材",
+    "negative_constraints": [
+      "no extra props, hands, or decorative objects",
+      "no watermarks, fake logos, or extra text",
+      "no gradient backgrounds unless specified",
+      "no sci-fi or fantasy elements"
+    ],
+    "product_ratio": "55-60%",
+    "whitespace_pct": "40%",
+    "angle": "overhead 90° top-down",
+    "shot_size": "macro close-up",
+    "is_infographic": false
+  },
+  "H5": {
+    "size": "1024x1024",
+    "objective": "主图: 多角度/配色组合陈列, 体现 SKU 丰富度",
+    "style": "ecommerce commercial photography",
+    "prompt": "Campaign Style Lock: consistent premium 女装/连衣裙 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. Symmetrical display arrangement on clean #FFFFFF plinth. Multiple product variations arranged in fan formation, collectively occupying 65% of frame. Top center 200×100px area kept empty for platform price overlay. Even 5600K studio illumination ensures consistent color rendering across SKUs. Composition maintains ≥35% negative space for SKU clarity. Do NOT add: props, hands, watermarks, fake logos, extra text, decorations, gradient backgrounds.",
+    "camera": "Canon EOS R5 85mm f/1.2, rear 45° angled, full shot framing all variants",
+    "lighting": "5600K balanced array, high CRI uniform wash",
+    "composition": "Product 65%, Whitespace ≥35%",
+    "background": "#FFFFFF continuous curve background",
+    "color_control": [
+      "#FFFFFF",
+      "#D4AF37"
+    ],
+    "product_lock_rules": [
+      "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    ],
+    "style_lock": "Campaign Style Lock: consistent premium 女装/连衣裙 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #1A1A1A, accent #8B6F47, secondary #F5F0EB; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F0EB; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #8B6F47; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes.",
+    "language": "中文",
+    "model_attrs": "亚洲女性, 25岁, 身高165cm, 体重55kg, 大胸丰满翘臀身材",
+    "negative_constraints": [
+      "no extra props, hands, or decorative objects",
+      "no watermarks, fake logos, or extra text",
+      "no gradient backgrounds unless specified",
+      "no sci-fi or fantasy elements"
+    ],
+    "product_ratio": "60-70% (整体)",
+    "whitespace_pct": "35%",
+    "angle": "rear 45° angled",
+    "shot_size": "full shot",
+    "is_infographic": false
+  }
+}

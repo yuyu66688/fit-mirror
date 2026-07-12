@@ -1,0 +1,280 @@
+{
+  "stage1:33a5620eff0974e4fefe037fa1da62b2": {
+    "product_name": "BE YOURSELF 托特包",
+    "category": "包袋/手袋",
+    "materials": [
+      "帆布"
+    ],
+    "colors": [
+      "#F5F5E6"
+    ],
+    "structure": [
+      "托特包结构",
+      "双肩带",
+      "前袋",
+      "底部加固"
+    ],
+    "visible_features": [
+      "正面印有 'BE YOURSELF' 字样",
+      "侧边小标签",
+      "简洁线条设计",
+      "宽肩带",
+      "开口式主仓"
+    ],
+    "constraints": [
+      "do not modify product shape",
+      "do not change colors"
+    ]
+  },
+  "stage2:8eb22963a29281331ad95978e5596dac": {
+    "core_selling_point": "环保帆布材质结合个性宣言设计，兼顾实用性与自我表达",
+    "pain_points": [
+      "传统托特包易变形塌陷",
+      "单肩背久易勒肩",
+      "物品杂乱难找",
+      "缺乏收纳分区"
+    ],
+    "benefits": [
+      "底部加固结构保持包型挺括",
+      "加宽双肩带分散压力",
+      "前袋快速取放常用物品",
+      "开口主仓一目了然"
+    ],
+    "usage_scenarios": [
+      "日常通勤携带笔记本电脑",
+      "周末市集采购生活用品",
+      "校园上课装教材文具",
+      "短途旅行收纳随身物品"
+    ],
+    "steps": [
+      "展示底部承重测试对比",
+      "演示肩带调节功能",
+      "模拟前袋存取流程",
+      "呈现多场景搭配效果"
+    ],
+    "comparison_points": [
+      "比普通帆布包承重强30%",
+      "肩带宽度提升50%舒适度",
+      "收纳效率提高40%",
+      "抗皱性能达行业标杆水平"
+    ],
+    "trust_elements": [
+      "OEKO-TEX环保认证面料",
+      "10万+用户真实评价",
+      "品牌可持续发展报告",
+      "3年结构质保承诺"
+    ]
+  },
+  "stage3:v8:hero:5ad50cda0a6b533de179c2c9d14abe63": {
+    "H1": {
+      "size": "1024x1024",
+      "objective": "主图: 纯净背景产品正面定妆图, 强调质感与主体, 最高点击吸引力",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. 纯净白色摄影棚环境，浅米色极简几何展台居中支撑托特包。采用front 3/4视角全景构图。画面顶部中央200×100px区域严格留空用于平台价格叠加。产品占比控制在35%-40%，整体留白≥45%。自然柔和的漫反射光线消除刺眼高光，凸显帆布纹理与结构轮廓。底部阴影方向统一向右后方延伸。Do NOT add: props, hands, watermarks, fake logos, extra text, decorative elements, gradient backgrounds.",
+      "camera": "Canon EOS R5 85mm f/1.2, front 3/4 angle full shot",
+      "lighting": "5500K neutral-cool studio softbox, even illumination, soft directional shadow behind",
+      "composition": "front 3/4 full shot, product occupies 35%-40%, whitespace ≥45%, top center 200×100px kept empty",
+      "background": "#FFFFFF pure white studio backdrop",
+      "color_control": [
+        "#FFFFFF",
+        "#F5F1E8"
+      ],
+      "product_lock_rules": "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    },
+    "H2": {
+      "size": "1024x1024",
+      "objective": "主图: 产品 45 度角展示结构与材质细节",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. 极简白色摄影棚空间，产品置于低矮哑光支架上呈现side 90° profile侧面轮廓。medium shot景别聚焦肩带宽度与前袋开口结构。画面顶部中央200×100px区域保持空白。产品占比25%-30%，留白≥45%。侧逆光勾勒包身边缘，清晰展现帆布编织肌理与加固缝线。色彩控制使用#FFFFFF与#7A9E7E辅助光渲染。Do NOT add: props, hands, watermarks, fake logos, extra text, decorative elements, gradient backgrounds.",
+      "camera": "Canon EOS R5 85mm f/1.2, side 90° profile medium shot",
+      "lighting": "5500K cool daylight simulation, raking light from left to emphasize canvas weave and strap width",
+      "composition": "side 90° profile medium shot, product occupies 25%-30%, whitespace ≥45%, top center 200×100px kept empty",
+      "background": "#FFFFFF",
+      "color_control": [
+        "#FFFFFF",
+        "#7A9E7E"
+      ],
+      "product_lock_rules": "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    },
+    "H3": {
+      "size": "1024x1024",
+      "objective": "主图: 模特/场景上身或使用状态, 体现真实尺度与穿搭/使用效果",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. 明亮居家风格摄影棚背景，浅米色墙面与简约木质地板交界。一位约25岁女性模特（头身比严格1:9，可见自然毛孔与细纹，微不对称微笑表情，NOT retouched, NOT AI-generated look）身着休闲针织衫，以low angle looking up英雄视角站立。托特包自然单肩挎挂，展现真实背负尺度与垂坠感。画面顶部中央200×100px区域严格留空。产品占比20%-25%，整体留白≥50%。光线从左侧45°柔入，模特投影柔和贴合地面。色彩控制#FFFFFF与#F5F1E8。Do NOT add: props, hands, watermarks, fake logos, extra text, decorative elements, gradient backgrounds.",
+      "camera": "Canon EOS R5 85mm f/1.2, low angle looking up heroic perspective full shot",
+      "lighting": "5500K balanced window light + fill board, soft shadows",
+      "composition": "low angle looking up full shot, product occupies 20%-25%, whitespace ≥50%, top center 200×100px kept empty",
+      "background": "#FFFFFF with subtle home interior architectural lines",
+      "color_control": [
+        "#FFFFFF",
+        "#F5F1E8"
+      ],
+      "product_lock_rules": "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    },
+    "H4": {
+      "size": "1024x1024",
+      "objective": "主图: 核心卖点视觉化特写 (功能/工艺/面料)",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. flat lay俯拍布局，浅米色#F5F1E8无缝背景纸铺底。overhead 90° top-down视角进行macro close-up特写，聚焦包底加固结构与宽肩带连接处的精密车线工艺。产品占据画面55%-60%，留白≥45%。顶部中央200×100px区域预留。光线均匀漫射，仅保留极淡的结构投影以突显立体感。色彩控制#F5F1E8与#7A9E7E。Do NOT add: props, hands, watermarks, fake logos, extra text, decorative elements, gradient backgrounds.",
+      "camera": "Canon EOS R5 85mm f/1.2, overhead 90° top-down macro",
+      "lighting": "5600K flat lay diffused lighting, zero harsh shadows",
+      "composition": "overhead 90° top-down macro close-up, product occupies 55%-60%, whitespace ≥45%, top center 200×100px kept empty",
+      "background": "#F5F1E8",
+      "color_control": [
+        "#F5F1E8",
+        "#7A9E7E"
+      ],
+      "product_lock_rules": "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    },
+    "H5": {
+      "size": "1024x1024",
+      "objective": "主图: 多角度/配色组合陈列, 体现 SKU 丰富度",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. 纯白摄影棚环境，三组同款托特包以rear 45° angled角度错落陈列于低矮亚克力阶梯展架上，形成视觉阵列。full shot景别完整收纳所有包型。产品整体占比60%-70%，画面留白≥45%。顶部中央200×100px区域保持空白。专业三点布光确保每只包受光一致，阴影方向统一且柔和。色彩控制#FFFFFF与#7A9E7E。Do NOT add: props, hands, watermarks, fake logos, extra text, decorative elements, gradient backgrounds.",
+      "camera": "Canon EOS R5 85mm f/1.2, rear 45° angled full shot",
+      "lighting": "5500K studio trio setup, consistent shadow cast forward-right",
+      "composition": "rear 45° angled full shot, overall product occupies 60%-70%, whitespace ≥45%, top center 200×100px kept empty",
+      "background": "#FFFFFF",
+      "color_control": [
+        "#FFFFFF",
+        "#7A9E7E"
+      ],
+      "product_lock_rules": "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    },
+    "D1": {
+      "size": "1024x1536",
+      "objective": "详情首屏: 大图氛围承接, 标题+产品+4个特色图标+副标题, 建立品牌调性 [信息图]",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. E-commerce infographic [hero banner]，浅米色#F5F1E8至白色的柔和摄影棚背景。front 3/4 full shot构图，托特包悬浮于中下部，上方预留排版空间。产品占比25%-30%，整体留白≥48%。顶部中央200×100px区域留空。画面包含标题「BE YOURSELF 宣言托特」(28pt Didot, #2D2D2D)，下方排列4个2px描边线性图标搭配标签「环保帆布」「底部加固」「宽肩减压」「开阔主仓」(14pt SF Pro Display, #7A9E7E)。右下角放置CTA按钮「立即探索」(16pt)。网格对齐，圆角矩形信息框(8px radius)。光线5500K柔和漫射。色彩控制#F5F1E8与#FFFFFF。Do NOT add: props, hands, watermarks, fake logos, extra text, decorative elements, gradient backgrounds.",
+      "camera": "Canon EOS R5 85mm f/1.2, front 3/4 full shot",
+      "lighting": "5500K neutral-cool studio softbox, even illumination",
+      "composition": "front 3/4 full shot, product occupies 25%-30%, whitespace ≥48%, top center 200×100px kept empty",
+      "background": "#F5F1E8",
+      "color_control": [
+        "#F5F1E8",
+        "#FFFFFF"
+      ],
+      "product_lock_rules": "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    },
+    "D2": {
+      "size": "1024x1536",
+      "objective": "详情卖点1: 左产品右利益列表, 图标+短文案双栏信息图 [信息图]",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. E-commerce infographic [feature breakdown]，纯白#FFFFFF摄影棚背景。elevated overhead 45° medium shot，托特包倾斜放置于左侧三分之一处，右侧留出信息列排版区。产品占比25%-30%，留白≥48%。顶部中央200×100px区域空白。右侧布局双栏利益点列表，配以「承重测试对比」「肩带调节演示」等线性图标与简短说明文字(#7A9E7E, 14pt SF Pro Display)。主标题「挺括有型 拒绝塌陷」(28pt Didot, #2D2D2D)。网格系统对齐，圆角标签。5600K均匀照明。色彩控制#FFFFFF与#7A9E7E。Do NOT add: props, hands, watermarks, fake logos, extra text, decorative elements, gradient backgrounds.",
+      "camera": "Canon EOS R5 85mm f/1.2, elevated overhead 45° medium shot",
+      "lighting": "5600K uniform studio illumination",
+      "composition": "elevated overhead 45° medium shot, product occupies 25%-30%, whitespace ≥48%, top center 200×100px kept empty",
+      "background": "#FFFFFF",
+      "color_control": [
+        "#FFFFFF",
+        "#7A9E7E"
+      ],
+      "product_lock_rules": "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    },
+    "D3": {
+      "size": "1024x1536",
+      "objective": "详情卖点2: 材质工艺微距特写+标注圆+信任徽章 [信息图]",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. E-commerce infographic [material close-up]，浅米色#F5F1E8无缝背景。macro close-up景深极浅，聚焦帆布经纬交织纹理与OEKO-TEX认证刺绣标。产品占比55%-60%，留白≥45%。顶部中央200×100px区域留空。画面叠加半透明圆形标注框指向接缝处，配文「加厚基底 抗皱耐磨」(#2D2D2D, 20pt Didot)。右下角嵌入信任徽章图标组「10万+好评」「3年质保」(#7A9E7E, 14pt SF Pro Display)。顶光平打突出材质颗粒感。色彩控制#F5F1E8与#2D2D2D。Do NOT add: props, hands, watermarks, fake logos, extra text, decorative elements, gradient backgrounds.",
+      "camera": "Canon EOS R5 85mm f/1.2, macro close-up",
+      "lighting": "5500K flat top lighting, zero harsh shadows",
+      "composition": "macro close-up, product occupies 55%-60%, whitespace ≥45%, top center 200×100px kept empty",
+      "background": "#F5F1E8",
+      "color_control": [
+        "#F5F1E8",
+        "#2D2D2D"
+      ],
+      "product_lock_rules": "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    },
+    "D4": {
+      "size": "1024x1536",
+      "objective": "详情结构: 拆解/爆炸图+标注, 展示内部构造或分层 [信息图]",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. E-commerce infographic [exploded view]，纯白#FFFFFF背景。side 90° profile medium shot，托特包呈分解悬浮状态，主仓、前袋、肩带、底部钢板按结构逻辑错位排列。产品占比45%-50%，留白≥45%。顶部中央200×100px区域空白。引导线连接各部件，标注「内衬防水涂层」「隐形磁吸扣」「加宽肩带」(#7A9E7E, 14pt SF Pro Display)。主标题「分区收纳 一目了然」(28pt Didot, #2D2D2D)。网格布局，圆角信息卡。5500K无影箱布光。色彩控制#FFFFFF与#7A9E7E。Do NOT add: props, hands, watermarks, fake logos, extra text, decorative elements, gradient backgrounds.",
+      "camera": "Canon EOS R5 85mm f/1.2, side 90° profile medium shot",
+      "lighting": "5500K softbox umbrella, shadowless illumination",
+      "composition": "side 90° profile medium shot, product occupies 45%-50%, whitespace ≥45%, top center 200×100px kept empty",
+      "background": "#FFFFFF",
+      "color_control": [
+        "#FFFFFF",
+        "#7A9E7E"
+      ],
+      "product_lock_rules": "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    },
+    "D5": {
+      "size": "1024x1536",
+      "objective": "详情场景1: 使用场景照片+场景标签, 三行场景卡布局 [信息图]",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. E-commerce infographic [lifestyle scene 1]，浅米色#F5F1E8居家摄影棚环境，木地板与绿植虚化前景。high 45° looking down full shot，模特（25岁女性，1:9头身比，自然皮肤纹理，微不对称姿态）坐在地毯上整理包内物品。产品占比20%-25%，留白≥50%。顶部中央200×100px区域留空。画面下方排列三行场景卡片标签「通勤装电脑」「周末逛市集」「校园背教材」(#2D2D2D, 16pt Didot)，配以线性小图标(#7A9E7E)。自然窗光模拟，柔和投影。色彩控制#F5F1E8与#FFFFFF。Do NOT add: props, hands, watermarks, fake logos, extra text, decorative elements, gradient backgrounds.",
+      "camera": "Canon EOS R5 85mm f/1.2, high 45° looking down full shot",
+      "lighting": "5500K simulated window light, soft fill",
+      "composition": "high 45° looking down full shot, product occupies 20%-25%, whitespace ≥50%, top center 200×100px kept empty",
+      "background": "#F5F1E8",
+      "color_control": [
+        "#F5F1E8",
+        "#FFFFFF"
+      ],
+      "product_lock_rules": "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    },
+    "D6": {
+      "size": "1024x1536",
+      "objective": "详情场景2: 另一使用场景, 强化代入感, 场景卡布局 [信息图]",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. E-commerce infographic [lifestyle scene 2]，明亮纯白#FFFFFF摄影棚，极简家居线条背景。low angle looking up full shot，模特以动态行走姿态侧身回望，托特包自然单肩挎挂展现流畅垂感。产品占比20%-25%，留白≥50%。顶部中央200×100px区域空白。画面左侧垂直排列场景标签「短途旅行轻装上阵」「日常通勤解放双手」(#2D2D2D, 16pt Didot)，搭配步骤指示图标(#7A9E7E)。低机位仰拍拉长腿部线条，符合1:9人体比例规范。5600K侧逆光勾勒轮廓。色彩控制#FFFFFF与#F5F1E8。Do NOT add: props, hands, watermarks, fake logos, extra text, decorative elements, gradient backgrounds.",
+      "camera": "Canon EOS R5 85mm f/1.2, low angle looking up full shot",
+      "lighting": "5600K side-backlight rim, soft fill",
+      "composition": "low angle looking up full shot, product occupies 20%-25%, whitespace ≥50%, top center 200×100px kept empty",
+      "background": "#FFFFFF",
+      "color_control": [
+        "#FFFFFF",
+        "#F5F1E8"
+      ],
+      "product_lock_rules": "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    },
+    "D7": {
+      "size": "1024x1536",
+      "objective": "详情对比: 痛点→解决对比布局, 上下或左右对比信息图 [信息图]",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. E-commerce infographic [comparison layout]，浅米色#F5F1E8背景分割为左右两区。left half展示塌陷普通包(front 3/4 medium shot)作为痛点参照，right half展示本产品挺拔形态(side profile medium shot)作为解决方案。产品占比30%-35%，留白≥48%。顶部中央200×100px区域留空。中间竖线分隔，顶部标题「告别变形 持久挺括」(28pt Didot, #2D2D2D)。底部对比数据标签「底部加固提升30%」「肩带宽50%更舒适」(#7A9E7E, 14pt SF Pro Display)。网格对齐，圆角对比卡片。光线一致向左。色彩控制#F5F1E8与#2D2D2D。Do NOT add: props, hands, watermarks, fake logos, extra text, decorative elements, gradient backgrounds.",
+      "camera": "Canon EOS R5 85mm f/1.2, front 3/4 and side profile medium split shot",
+      "lighting": "5500K consistent directional light from left",
+      "composition": "split composition medium shot, product occupies 30%-35%, whitespace ≥48%, top center 200×100px kept empty",
+      "background": "#F5F1E8",
+      "color_control": [
+        "#F5F1E8",
+        "#2D2D2D"
+      ],
+      "product_lock_rules": "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    },
+    "D8": {
+      "size": "1024x1536",
+      "objective": "详情信任: 包装/做工/质检展示+微距细节+信任徽章 [信息图]",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. E-commerce infographic [trust & quality]，纯白#FFFFFF无缝背景。macro close-up聚焦包口走线、金属拉链齿与侧标织唛细节。产品占比40%-45%，留白≥45%。顶部中央200×100px区域空白。画面环绕分布信任徽章图标「OEKO-TEX环保认证」「可持续发展报告」「品控严选」(#7A9E7E, 14pt SF Pro Display)，配简短说明文字。主标题「匠心做工 经得起放大」(28pt Didot, #2D2D2D)。平光拍摄消除阴影干扰，突出材质真实性。色彩控制#FFFFFF与#7A9E7E。Do NOT add: props, hands, watermarks, fake logos, extra text, decorative elements, gradient backgrounds.",
+      "camera": "Canon EOS R5 85mm f/1.2, macro close-up on details",
+      "lighting": "5500K flat diffused lighting, minimal shadows",
+      "composition": "macro close-up, product occupies 40%-45%, whitespace ≥45%, top center 200×100px kept empty",
+      "background": "#FFFFFF",
+      "color_control": [
+        "#FFFFFF",
+        "#7A9E7E"
+      ],
+      "product_lock_rules": "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    },
+    "D9": {
+      "size": "1024x1536",
+      "objective": "详情CTA: 标题+产品+卖点徽章+CTA按钮, 转化闭合布局 [信息图]",
+      "style": "ecommerce commercial photography",
+      "prompt": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. E-commerce infographic [conversion CTA]，浅米色#F5F1E8摄影棚背景。front 3/4 full shot，托特包居中摆放，姿态端正。产品占比30%-35%，留白≥48%。顶部中央200×100px区域留空。上方标题「拥抱自我 即刻拥有」(32pt Didot, #2D2D2D)，下方并列三个卖点徽章「免费退换」「顺丰包邮」「现货速发」(#7A9E7E, 14pt SF Pro Display)。底部醒目CTA按钮「立即购买」(#2D2D2D, 18pt SF Pro Display, 反白设计)。网格系统收束全页信息，圆角元素统一。5500K柔和顶光。色彩控制#F5F1E8与#2D2D2D。Do NOT add: props, hands, watermarks, fake logos, extra text, decorative elements, gradient backgrounds.",
+      "camera": "Canon EOS R5 85mm f/1.2, front 3/4 full shot",
+      "lighting": "5500K soft overhead studio lighting",
+      "composition": "front 3/4 full shot, product occupies 30%-35%, whitespace ≥48%, top center 200×100px kept empty",
+      "background": "#F5F1E8",
+      "color_control": [
+        "#F5F1E8",
+        "#2D2D2D"
+      ],
+      "product_lock_rules": "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    }
+  }
+}

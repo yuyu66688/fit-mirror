@@ -1,0 +1,28 @@
+{
+  "product_name": "黑色吊带连衣裙",
+  "category": "女装/连衣裙",
+  "materials": [
+    "涤纶",
+    "聚酯纤维"
+  ],
+  "colors": [
+    "#000000"
+  ],
+  "structure": [
+    "吊带设计",
+    "方领",
+    "前胸褶皱",
+    "A字裙摆",
+    "无袖"
+  ],
+  "visible_features": [
+    "简约风格",
+    "修身剪裁",
+    "垂坠感面料",
+    "胸前堆叠设计"
+  ],
+  "constraints": [
+    "do not modify product shape",
+    "do not change colors"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "product_name": "渐变色针织开衫",
+  "category": "女装/上衣",
+  "materials": [
+    "针织面料"
+  ],
+  "colors": [
+    "#8B6F54",
+    "#D4C2A9",
+    "#F5F0E6"
+  ],
+  "structure": [
+    "开襟设计",
+    "纽扣闭合",
+    "圆领",
+    "长袖",
+    "宽松版型",
+    "渐变染色"
+  ],
+  "visible_features": [
+    "前排纽扣",
+    "罗纹领口",
+    "罗纹袖口",
+    "罗纹下摆",
+    "渐变色彩过渡"
+  ],
+  "constraints": [
+    "do not modify product shape",
+    "do not change colors"
+  ]
+}

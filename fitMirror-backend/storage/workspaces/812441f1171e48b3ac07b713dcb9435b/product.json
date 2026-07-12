@@ -1,0 +1,20 @@
+{
+  "product_name": "TEST1783516893",
+  "category": "女装",
+  "materials": [],
+  "colors": [
+    {
+      "name": "默认色",
+      "hex": "#333333"
+    }
+  ],
+  "structure": [
+    "基础款"
+  ],
+  "visible_features": [
+    "简约设计"
+  ],
+  "constraints": [
+    "do not modify product shape"
+  ]
+}

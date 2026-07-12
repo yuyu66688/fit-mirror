@@ -1,0 +1,25 @@
+{
+  "product_name": "DRESS-001",
+  "category": "女装/连衣裙",
+  "materials": [],
+  "colors": [
+    "#F4C7D8",
+    "#E69AAB"
+  ],
+  "structure": [
+    "无袖",
+    "圆领",
+    "A字裙摆",
+    "腰部装饰点"
+  ],
+  "visible_features": [
+    "粉色主色调",
+    "腰部横向排列的五个圆形装饰点",
+    "简洁轮廓",
+    "无图案印花"
+  ],
+  "constraints": [
+    "do not modify product shape",
+    "do not change colors"
+  ]
+}

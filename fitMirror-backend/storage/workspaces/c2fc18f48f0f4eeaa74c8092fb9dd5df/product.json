@@ -1,0 +1,29 @@
+{
+  "product_name": "男士牛仔裤",
+  "category": "男装/裤装",
+  "materials": [
+    "棉",
+    "牛仔布"
+  ],
+  "colors": [
+    "#1A365D"
+  ],
+  "structure": [
+    "高腰设计",
+    "直筒裤型",
+    "五袋结构",
+    "金属纽扣",
+    "拉链闭合"
+  ],
+  "visible_features": [
+    "深蓝色水洗效果",
+    "后袋缝线装饰",
+    "裤脚毛边处理",
+    "模特穿着展示",
+    "正面与侧面双视角展示"
+  ],
+  "constraints": [
+    "do not modify product shape",
+    "do not change colors"
+  ]
+}

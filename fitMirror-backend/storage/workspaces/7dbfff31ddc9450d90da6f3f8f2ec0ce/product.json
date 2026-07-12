@@ -1,0 +1,12 @@
+{
+  "product_name": "Dress",
+  "category": "女装/连衣裙",
+  "materials": [],
+  "colors": [],
+  "structure": [],
+  "visible_features": [],
+  "constraints": [
+    "do not modify product shape",
+    "do not change colors"
+  ]
+}

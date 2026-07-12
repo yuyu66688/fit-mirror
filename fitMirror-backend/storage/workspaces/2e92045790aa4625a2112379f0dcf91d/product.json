@@ -1,0 +1,18 @@
+{
+  "product_name": "",
+  "category": "运动/健身",
+  "materials": [],
+  "colors": [
+    "#558B2F"
+  ],
+  "structure": [],
+  "visible_features": [
+    "文本 'Sport'",
+    "白色边框",
+    "数字序列 '000000'"
+  ],
+  "constraints": [
+    "do not modify product shape",
+    "do not change colors"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "product_name": "Pants",
+  "category": "男装/裤装",
+  "materials": [],
+  "colors": [
+    "#4A6B9D"
+  ],
+  "structure": [],
+  "visible_features": [],
+  "constraints": [
+    "do not modify product shape",
+    "do not change colors"
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "H1": {
+    "size": "1024x1024",
+    "objective": "主图: 纯净背景产品正面定妆图, 强调质感与主体, 最高点击吸引力",
+    "style": "ecommerce commercial photography",
+    "prompt": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. 纯净白色摄影棚环境，浅米色极简几何展台居中支撑托特包。采用front 3/4视角全景构图。画面顶部中央200×100px区域严格留空用于平台价格叠加。产品占比控制在35%-40%，整体留白≥45%。自然柔和的漫反射光线消除刺眼高光，凸显帆布纹理与结构轮廓。底部阴影方向统一向右后方延伸。Do NOT add: props, hands, watermarks, fake logos, extra text, decorative elements, gradient backgrounds.",
+    "camera": "Canon EOS R5 85mm f/1.2, front 3/4 angle full shot",
+    "lighting": "5500K neutral-cool studio softbox, even illumination, soft directional shadow behind",
+    "composition": "front 3/4 full shot, product occupies 35%-40%, whitespace ≥45%, top center 200×100px kept empty",
+    "background": "#FFFFFF pure white studio backdrop",
+    "color_control": [
+      "#FFFFFF",
+      "#F5F1E8"
+    ],
+    "product_lock_rules": [
+      "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    ],
+    "style_lock": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes.",
+    "language": "中文",
+    "model_attrs": "亚洲女性, 25岁, 身高165cm, 体重55kg, 标准身材",
+    "negative_constraints": [
+      "no extra props, hands, or decorative objects",
+      "no watermarks, fake logos, or extra text",
+      "no gradient backgrounds unless specified",
+      "no sci-fi or fantasy elements"
+    ],
+    "product_ratio": "35-40%",
+    "whitespace_pct": "45%",
+    "angle": "front 3/4",
+    "shot_size": "full shot",
+    "is_infographic": false
+  },
+  "H2": {
+    "size": "1024x1024",
+    "objective": "主图: 产品 45 度角展示结构与材质细节",
+    "style": "ecommerce commercial photography",
+    "prompt": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. 极简白色摄影棚空间，产品置于低矮哑光支架上呈现side 90° profile侧面轮廓。medium shot景别聚焦肩带宽度与前袋开口结构。画面顶部中央200×100px区域保持空白。产品占比25%-30%，留白≥45%。侧逆光勾勒包身边缘，清晰展现帆布编织肌理与加固缝线。色彩控制使用#FFFFFF与#7A9E7E辅助光渲染。Do NOT add: props, hands, watermarks, fake logos, extra text, decorative elements, gradient backgrounds.",
+    "camera": "Canon EOS R5 85mm f/1.2, side 90° profile medium shot",
+    "lighting": "5500K cool daylight simulation, raking light from left to emphasize canvas weave and strap width",
+    "composition": "side 90° profile medium shot, product occupies 25%-30%, whitespace ≥45%, top center 200×100px kept empty",
+    "background": "#FFFFFF",
+    "color_control": [
+      "#FFFFFF",
+      "#7A9E7E"
+    ],
+    "product_lock_rules": [
+      "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    ],
+    "style_lock": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes.",
+    "language": "中文",
+    "model_attrs": "亚洲女性, 25岁, 身高165cm, 体重55kg, 标准身材",
+    "negative_constraints": [
+      "no extra props, hands, or decorative objects",
+      "no watermarks, fake logos, or extra text",
+      "no gradient backgrounds unless specified",
+      "no sci-fi or fantasy elements"
+    ],
+    "product_ratio": "25-30%",
+    "whitespace_pct": "45%",
+    "angle": "side 90° profile",
+    "shot_size": "medium shot",
+    "is_infographic": false
+  },
+  "H3": {
+    "size": "1024x1024",
+    "objective": "主图: 模特/场景上身或使用状态, 体现真实尺度与穿搭/使用效果",
+    "style": "ecommerce commercial photography",
+    "prompt": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. 明亮居家风格摄影棚背景，浅米色墙面与简约木质地板交界。一位约25岁女性模特（头身比严格1:9，可见自然毛孔与细纹，微不对称微笑表情，NOT retouched, NOT AI-generated look）身着休闲针织衫，以low angle looking up英雄视角站立。托特包自然单肩挎挂，展现真实背负尺度与垂坠感。画面顶部中央200×100px区域严格留空。产品占比20%-25%，整体留白≥50%。光线从左侧45°柔入，模特投影柔和贴合地面。色彩控制#FFFFFF与#F5F1E8。Do NOT add: props, hands, watermarks, fake logos, extra text, decorative elements, gradient backgrounds.",
+    "camera": "Canon EOS R5 85mm f/1.2, low angle looking up heroic perspective full shot",
+    "lighting": "5500K balanced window light + fill board, soft shadows",
+    "composition": "low angle looking up full shot, product occupies 20%-25%, whitespace ≥50%, top center 200×100px kept empty",
+    "background": "#FFFFFF with subtle home interior architectural lines",
+    "color_control": [
+      "#FFFFFF",
+      "#F5F1E8"
+    ],
+    "product_lock_rules": [
+      "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    ],
+    "style_lock": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes.",
+    "language": "中文",
+    "model_attrs": "亚洲女性, 25岁, 身高165cm, 体重55kg, 标准身材",
+    "negative_constraints": [
+      "no extra props, hands, or decorative objects",
+      "no watermarks, fake logos, or extra text",
+      "no gradient backgrounds unless specified",
+      "no sci-fi or fantasy elements"
+    ],
+    "product_ratio": "20-25%",
+    "whitespace_pct": "50%",
+    "angle": "low angle looking up (heroic)",
+    "shot_size": "full shot",
+    "is_infographic": false
+  },
+  "H4": {
+    "size": "1024x1024",
+    "objective": "主图: 核心卖点视觉化特写 (功能/工艺/面料)",
+    "style": "ecommerce commercial photography",
+    "prompt": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. flat lay俯拍布局，浅米色#F5F1E8无缝背景纸铺底。overhead 90° top-down视角进行macro close-up特写，聚焦包底加固结构与宽肩带连接处的精密车线工艺。产品占据画面55%-60%，留白≥45%。顶部中央200×100px区域预留。光线均匀漫射，仅保留极淡的结构投影以突显立体感。色彩控制#F5F1E8与#7A9E7E。Do NOT add: props, hands, watermarks, fake logos, extra text, decorative elements, gradient backgrounds.",
+    "camera": "Canon EOS R5 85mm f/1.2, overhead 90° top-down macro",
+    "lighting": "5600K flat lay diffused lighting, zero harsh shadows",
+    "composition": "overhead 90° top-down macro close-up, product occupies 55%-60%, whitespace ≥45%, top center 200×100px kept empty",
+    "background": "#F5F1E8",
+    "color_control": [
+      "#F5F1E8",
+      "#7A9E7E"
+    ],
+    "product_lock_rules": [
+      "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    ],
+    "style_lock": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes.",
+    "language": "中文",
+    "model_attrs": "亚洲女性, 25岁, 身高165cm, 体重55kg, 标准身材",
+    "negative_constraints": [
+      "no extra props, hands, or decorative objects",
+      "no watermarks, fake logos, or extra text",
+      "no gradient backgrounds unless specified",
+      "no sci-fi or fantasy elements"
+    ],
+    "product_ratio": "55-60%",
+    "whitespace_pct": "40%",
+    "angle": "overhead 90° top-down",
+    "shot_size": "macro close-up",
+    "is_infographic": false
+  },
+  "H5": {
+    "size": "1024x1024",
+    "objective": "主图: 多角度/配色组合陈列, 体现 SKU 丰富度",
+    "style": "ecommerce commercial photography",
+    "prompt": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes. 纯白摄影棚环境，三组同款托特包以rear 45° angled角度错落陈列于低矮亚克力阶梯展架上，形成视觉阵列。full shot景别完整收纳所有包型。产品整体占比60%-70%，画面留白≥45%。顶部中央200×100px区域保持空白。专业三点布光确保每只包受光一致，阴影方向统一且柔和。色彩控制#FFFFFF与#7A9E7E。Do NOT add: props, hands, watermarks, fake logos, extra text, decorative elements, gradient backgrounds.",
+    "camera": "Canon EOS R5 85mm f/1.2, rear 45° angled full shot",
+    "lighting": "5500K studio trio setup, consistent shadow cast forward-right",
+    "composition": "rear 45° angled full shot, overall product occupies 60%-70%, whitespace ≥45%, top center 200×100px kept empty",
+    "background": "#FFFFFF",
+    "color_control": [
+      "#FFFFFF",
+      "#7A9E7E"
+    ],
+    "product_lock_rules": [
+      "preserve original product exactly, do not modify shape/color/material, do not add/remove parts"
+    ],
+    "style_lock": "Campaign Style Lock: consistent premium 包袋/手袋 ecommerce visual system across entire set; fixed palette: bg #FFFFFF, text #2D2D2D, accent #7A9E7E, secondary #F5F1E8; tone: neutral-cool, 5600K; fonts: headlines: Didot serif; body/labels: SF Pro Display sans-serif; no third font family; backgrounds: primary: #FFFFFF clean studio; alternate 1: #F5F1E8; alternate 2: #FFFFFF; strict rotation across images; lighting: neutral-cool, 5600K studio lighting; consistent shadow softness and direction across all images; layout: generous whitespace (45-50%+); rounded rectangular info labels (8px corner radius); clean grid-based layouts; consistent margin/padding across all screens; icons: thin-line icons, 2px stroke weight, consistent style; color: #7A9E7E; no filled icons, no mixed icon styles; product: stable product scale and placement; product material and finish consistently rendered; product angle varies per screen per multi-angle rules; STRICTLY NO: no color palette changes; no mixed font families; no random backgrounds; no inconsistent lighting direction or color temperature; no mismatched icon styles; no decoration style drift; no product proportion changes.",
+    "language": "中文",
+    "model_attrs": "亚洲女性, 25岁, 身高165cm, 体重55kg, 标准身材",
+    "negative_constraints": [
+      "no extra props, hands, or decorative objects",
+      "no watermarks, fake logos, or extra text",
+      "no gradient backgrounds unless specified",
+      "no sci-fi or fantasy elements"
+    ],
+    "product_ratio": "60-70% (整体)",
+    "whitespace_pct": "35%",
+    "angle": "rear 45° angled",
+    "shot_size": "full shot",
+    "is_infographic": false
+  }
+}

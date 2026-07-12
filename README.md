@@ -80,9 +80,12 @@ fitMirror/
 │   │   ├── rag/                # 文档解析 + 向量检索
 │   │   ├── models/             # SQLAlchemy 模型
 │   │   └── db/                 # 数据库配置
-│   ├── scripts/                # 种子数据、自测脚本
-│   ├── seed/                   # 演示用图片与知识库
-│   ├── storage/                # 运行时存储（git 忽略）
+│   ├── scripts/                # 种子数据、快照恢复、自测脚本
+│   ├── seed/
+│   │   ├── images/             # 基础商品图
+│   │   ├── knowledge/          # 知识库原文
+│   │   └── snapshot/           # MySQL 演示快照 demo_db.json
+│   ├── storage/                # 演示运行时文件（图片、workspace、向量索引）
 │   ├── main.py
 │   ├── pyproject.toml
 │   └── uv.lock
@@ -224,20 +227,32 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 ### 1. 克隆仓库
 
 ```bash
-git clone <your-repo-url> fitMirror
+git clone https://gitee.com/yuyu_666/fit-mirror.git fitMirror
 cd fitMirror
 ```
 
-### 2. 初始化 MySQL（首次）
+### 2. 一键恢复演示环境（推荐）
+
+仓库已附带作者本地的 **完整演示数据**：
+
+- `fitMirror-backend/storage/` — 商品图、AI 生成图、workspace 缓存、向量索引（约 80MB）
+- `fitMirror-backend/seed/snapshot/demo_db.json` — MySQL 演示记录（SKU、知识库、客服会话、出图任务等）
 
 ```bash
 cd fitMirror-backend
 uv sync
 cp .env.example .env   # 配置 MYSQL_* 与 LLM Key
 
-# 建表 + 导入演示 SKU / 知识库（需 MySQL 已启动）
-uv run python scripts/init_mysql.py
+# 创建数据库（MySQL 中执行一次）:
+# CREATE DATABASE fitmirror CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+# 一键恢复表结构 + 导入演示数据（使用仓库内 storage/，无需重新出图）
+uv run python scripts/restore_demo_environment.py
 ```
+
+恢复完成后，打开客服页即可看到：6 款商品、试穿效果图、相似款推荐会话、运营台已分析的 SKU 等。
+
+> 若只需空白库 + 基础种子数据，可用旧脚本：`uv run python scripts/init_mysql.py`
 
 ### 3. 启动后端
 
@@ -266,9 +281,18 @@ npm run dev
 
 ### 5. 补充演示数据（可选）
 
+若 `restore_demo_environment.py` 后想重置为作者最新快照：
+
 ```bash
 cd fitMirror-backend
-uv run python scripts/seed_demo_data.py
+uv run python scripts/restore_demo_environment.py --force
+```
+
+维护者更新快照并提交：
+
+```bash
+uv run python scripts/export_demo_snapshot.py
+git add seed/snapshot/demo_db.json storage/
 ```
 
 ---
@@ -361,7 +385,9 @@ npm run build
 
 | 脚本 | 说明 |
 |------|------|
-| `scripts/init_mysql.py` | 建表 + 演示数据 |
+| `scripts/restore_demo_environment.py` | **一键恢复完整演示环境（推荐）** |
+| `scripts/export_demo_snapshot.py` | 维护者导出现有 MySQL 快照 |
+| `scripts/init_mysql.py` | 空白库 + 基础种子（不含完整演示） |
 | `scripts/seed_demo_data.py` | 补充 SKU / 知识库 |
 | `scripts/test_ui_smoke.py` | 端到端冒烟（需前后端已启动） |
 | `scripts/test_cs_features.py` | 客服功能自测 |
