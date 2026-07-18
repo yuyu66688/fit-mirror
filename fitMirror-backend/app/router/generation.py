@@ -1,7 +1,18 @@
+"""视觉生成 API：启动/恢复流水线、查询任务状态、SSE 进度推送。
+
+后台任务通过 asyncio.create_task 在独立 DB Session 中执行，
+避免与 HTTP 请求 Session 生命周期冲突。
+"""
+"""视觉生成 API：启动/恢复流水线、查询任务状态、SSE 进度推送。
+
+后台任务通过 asyncio.create_task 在独立 DB Session 中执行，
+避免与 HTTP 请求 Session 生命周期冲突。
+"""
 import asyncio
 import json
+from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Path
 from fastapi.responses import StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -16,7 +27,15 @@ from app.services.job_progress import get_job_progress
 generation_router = APIRouter(prefix="/api/generation", tags=["generation"])
 
 
-@generation_router.post("/start")
+@generation_router.post(
+    "/start",
+    summary="启动生成流水线",
+    description=(
+        "为指定 SKU 异步启动运营视觉生成流水线（Stage1 产品分析 → Stage2 营销策略 → "
+        "Stage3 提示词 → 出图）。同一 SKU 同时仅允许一个运行中任务。"
+        "通过 `stop_at` 控制首次暂停节点，等待运营人工确认。"
+    ),
+)
 async def start_generation(body: GenerationStartRequest, db: AsyncSession = Depends(get_db)):
     sku = await sku_service.get_sku(db, body.sku_id)
     if not sku:
@@ -35,6 +54,8 @@ async def start_generation(body: GenerationStartRequest, db: AsyncSession = Depe
         await db.commit()
         job_id = job.id
 
+    # 后台任务使用独立 Session，请求返回后流水线继续执行
+    # 后台任务使用独立 Session，请求返回后流水线继续执行
     async def _run():
         try:
             async with AsyncSessionLocal() as session:
@@ -62,7 +83,14 @@ async def start_generation(body: GenerationStartRequest, db: AsyncSession = Depe
     return success_response(data={"job_id": job_id, "status": "running"})
 
 
-@generation_router.post("/resume")
+@generation_router.post(
+    "/resume",
+    summary="恢复暂停的生成任务",
+    description=(
+        "人工确认营销策略或提示词后，调用此接口继续下一阶段。"
+        "`action=confirm` 继续执行，`action=regenerate` 重新生成当前阶段。"
+    ),
+)
 async def resume_generation(body: GenerationResumeRequest, db: AsyncSession = Depends(get_db)):
     job = await db.get(GenerationJob, body.job_id)
     if not job:
@@ -89,6 +117,8 @@ async def resume_generation(body: GenerationResumeRequest, db: AsyncSession = De
         job_id = job.id
         sku_id = job.sku_id
 
+    # 后台任务使用独立 Session，请求返回后流水线继续执行
+    # 后台任务使用独立 Session，请求返回后流水线继续执行
     async def _run():
         try:
             async with AsyncSessionLocal() as session:
@@ -117,7 +147,14 @@ async def resume_generation(body: GenerationResumeRequest, db: AsyncSession = De
     return success_response(data={"job_id": job_id, "status": "running"})
 
 
-@generation_router.post("/ensure")
+@generation_router.post(
+    "/ensure",
+    summary="确保暂停态任务存在",
+    description=(
+        "运营台进入某 SKU 时调用：若尚无对应暂停任务则创建，"
+        "保证前端可拿到 `job_id` 用于轮询或 SSE 订阅进度。"
+    ),
+)
 async def ensure_generation_job(body: GenerationEnsureRequest, db: AsyncSession = Depends(get_db)):
     try:
         job = await generation_service.ensure_paused_job(db, body.sku_id, body.node, body.mode)
@@ -127,8 +164,15 @@ async def ensure_generation_job(body: GenerationEnsureRequest, db: AsyncSession 
         return success_response(message=str(e), data=None)
 
 
-@generation_router.get("/sku/{sku_id}/latest")
-async def get_latest_job(sku_id: str, db: AsyncSession = Depends(get_db)):
+@generation_router.get(
+    "/sku/{sku_id}/latest",
+    summary="SKU 最新生成任务",
+    description="查询指定 SKU 最近一条生成任务的状态、进度与出图完成情况。",
+)
+async def get_latest_job(
+    sku_id: Annotated[str, Path(description="SKU ID")],
+    db: AsyncSession = Depends(get_db),
+):
     from app.pipeline.json_utils import read_json
     from app.services.workspace_service import compute_image_progress, get_latest_job as _latest
     from app.utils.path_tool import sku_workspace_dir
@@ -158,8 +202,15 @@ async def get_latest_job(sku_id: str, db: AsyncSession = Depends(get_db)):
     })
 
 
-@generation_router.get("/{job_id}")
-async def get_job(job_id: str, db: AsyncSession = Depends(get_db)):
+@generation_router.get(
+    "/{job_id}",
+    summary="查询生成任务详情",
+    description="按任务 ID 查询状态、当前节点、进度 JSON 与图片生成进度。",
+)
+async def get_job(
+    job_id: Annotated[str, Path(description="生成任务 ID")],
+    db: AsyncSession = Depends(get_db),
+):
     from app.pipeline.json_utils import read_json
     from app.services.workspace_service import compute_image_progress
     from app.utils.path_tool import sku_workspace_dir
@@ -189,8 +240,18 @@ async def get_job(job_id: str, db: AsyncSession = Depends(get_db)):
     })
 
 
-@generation_router.get("/{job_id}/stream")
-async def stream_job(job_id: str):
+@generation_router.get(
+    "/{job_id}/stream",
+    summary="任务进度 SSE 流",
+    description=(
+        "以 Server-Sent Events 每秒推送任务进度，直到状态为 done / paused / failed。"
+        "运营台出图阶段用于实时更新进度条。"
+    ),
+    responses={200: {"description": "text/event-stream 进度事件流"}},
+)
+async def stream_job(
+    job_id: Annotated[str, Path(description="生成任务 ID")],
+):
     async def event_gen():
         for _ in range(120):
             p = get_job_progress(job_id)

@@ -20,6 +20,7 @@ CS_SYSTEM_PROMPT = """你是 fitMirror 智能在线客服（AI 机器人），�
 
 
 def load_sku_node(state: FitMirrorState, sku_record: Any, workspace: Path) -> dict:
+    """加载 workspace 已有产物 JSON，作为后续 stage 的输入。"""
     ws = workspace
     product = campaign = prompts = None
     if (ws / "product.json").exists():
@@ -38,6 +39,8 @@ def load_sku_node(state: FitMirrorState, sku_record: Any, workspace: Path) -> di
 
 
 def stage1_node(state: FitMirrorState, sku_record: Any, workspace: Path) -> dict:
+    """Stage1 产品分析：调用 run_sku 生成 product.json。"""
+    """Stage1 产品分析：调用 run_sku 生成 product.json。"""
     job_id = state.get("job_id", "")
     set_job_progress(job_id, stage="stage1", status="running")
     cfg = build_pipeline_config(output_root=workspace.parent, generation_mode="__stage2__", force=False)
@@ -54,6 +57,8 @@ def stage1_node(state: FitMirrorState, sku_record: Any, workspace: Path) -> dict
 
 
 def stage2_node(state: FitMirrorState, sku_record: Any, workspace: Path) -> dict:
+    """Stage2 营销策略：生成 campaign.json，完成后暂停等待运营确认。"""
+    """Stage2 营销策略：生成 campaign.json，完成后暂停等待运营确认。"""
     job_id = state.get("job_id", "")
     set_job_progress(job_id, stage="stage2", status="running")
 
@@ -82,6 +87,8 @@ def stage2_node(state: FitMirrorState, sku_record: Any, workspace: Path) -> dict
 
 
 def stage3_node(state: FitMirrorState, sku_record: Any, workspace: Path) -> dict:
+    """Stage3 提示词生成：按出图模式生成 prompts.json，完成后暂停等待确认。"""
+    """Stage3 提示词生成：按出图模式生成 prompts.json，完成后暂停等待确认。"""
     job_id = state.get("job_id", "")
     mode = state.get("generation_mode", "hero")
     set_job_progress(job_id, stage="stage3", status="running")
@@ -130,6 +137,8 @@ def generate_images_node(
     workspace: Path,
     output_dir: Path,
 ) -> dict:
+    """批量出图：已有 PNG 时仅同步文件，否则调用图像 API 逐张生成。"""
+    """批量出图：已有 PNG 时仅同步文件，否则调用图像 API 逐张生成。"""
     from app.pipeline.client import build_client
     from app.pipeline.image_gen import generate_all_images
     from app.pipeline.prompt_templates import get_modules_for_mode
@@ -239,6 +248,7 @@ def extract_profile_from_text(text: str) -> dict:
 
 
 def intent_router_node(state: FitMirrorState) -> dict:
+    """客服意图分类：试穿 / FAQ / 闲聊，结果写入 state.intent 供条件路由。"""
     last = ""
     for msg in reversed(state.get("messages", [])):
         content = msg.content if hasattr(msg, "content") else str(msg.get("content", ""))
@@ -255,6 +265,7 @@ def intent_router_node(state: FitMirrorState) -> dict:
 
 
 def check_profile_node(state: FitMirrorState) -> dict:
+    """试穿前检查用户身高体重，从消息文本中提取并标记缺失字段。"""
     profile = dict(state.get("user_profile") or {})
     for msg in state.get("messages", []):
         content = msg.content if hasattr(msg, "content") else str(msg.get("content", ""))
@@ -283,6 +294,7 @@ def ask_missing_node(state: FitMirrorState) -> dict:
 
 
 def rag_reply_node(state: FitMirrorState) -> dict:
+    """FAQ 意图：RAG 检索知识库回答，无结果时降级为闲聊。"""
     from app.rag.rag_service import RagService
 
     last = ""
@@ -297,6 +309,7 @@ def rag_reply_node(state: FitMirrorState) -> dict:
 
 
 def chat_reply_node(state: FitMirrorState) -> dict:
+    """通用闲聊回复：取最近 12 条消息调用 LLM，使用客服系统提示词。"""
     model = get_chat_model()
     if not model:
         return {"reply_text": "亲亲，系统暂时繁忙，请稍后再试或留言人工客服。", "current_node": "chat_reply"}

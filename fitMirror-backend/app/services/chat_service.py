@@ -1,3 +1,15 @@
+"""AI 客服消息处理：意图路由、商品介绍、试穿、发图识货与 LangGraph 兜底。
+
+文本消息路由优先级（由高到低）：
+  1. 试穿关键词 → start_tryon_for_sku
+  2. 商品介绍 → build_product_intro_*
+  3. 浏览目录 → build_catalog
+  4. FAQ 关键词 → RagService
+  5. LangGraph 闲聊（cs_graph）
+
+图文消息：dHash 精确匹配 → 相似款视觉匹配 → 回退文本路由。
+返回格式统一为 {"reply": str, "metadata": dict}，metadata.type 驱动前端卡片渲染。
+"""
 import asyncio
 import re
 import uuid
@@ -72,6 +84,7 @@ def resolve_user_body(profile: UserProfile | None, sku: Sku | None = None) -> di
     return {
         "height_cm": h or defaults["height_cm"],
         "weight_kg": w or defaults["weight_kg"],
+        # is_default：True 表示用的是 SKU 模特参考身材，而非用户自己填的档案
         "is_default": not (h and w),
     }
 
@@ -96,31 +109,42 @@ async def invoke_cs_graph(state: dict, config: dict) -> dict:
 
 
 async def find_sku_by_text(db: AsyncSession, text: str) -> Sku | None:
+    """从用户文本中识别提到的商品（名称/货号子串匹配），命中则返回 Sku。"""
+    # 拉取全店商品目录；items 按 created_at 降序，先遍历较新的 SKU
     catalog = await build_catalog(db)
+    # 货号匹配用：英文货号统一转小写，避免 DRESS-001 / dress-001 不一致
     text_lower = text.lower()
+
     for item in catalog["items"]:
+        # name：展示名，如「碎花连衣裙」；命中规则为 name in text（区分大小写）
         name = item.get("name") or ""
+        # sku_code：货号，如「DRESS-001」；命中规则为忽略大小写的子串匹配
         code = item.get("sku_code") or ""
+
         if name and name in text:
+            # item["id"] 是 Sku 主键，再查库拿完整 ORM（含 model_attrs、图片路径等）
             return await db.get(Sku, item["id"])
         if code and code.lower() in text_lower:
             return await db.get(Sku, item["id"])
+
+    # 名称和货号均未命中
     return None
 
 
 def build_product_intro_meta(sku: Sku, body: dict | None = None) -> dict:
+    """构建商品介绍卡片的 metadata，含 actions 供前端渲染操作按钮。"""
     has_image = path_exists(sku.source_image_path)
     body = body or parse_body_from_model_attrs(sku.model_attrs)
     return {
-        "type": "product_intro",
+        "type": "product_intro",  # 前端据此渲染商品卡片（区别于 faq/catalog/tryon_result）
         "sku_id": sku.id,
         "sku_code": sku.sku_code,
         "name": sku.name or sku.sku_code,
         "category": sku.category or "",
         "style": sku.style or "",
         "image_url": sku_image_url(sku.id) if has_image else None,
-        "default_body": body,
-        "actions": [
+        "default_body": body,  # 试穿参考身材，无用户档案时用 SKU 模特默认值
+        "actions": [  # 卡片底部按钮：tryon=触发试穿，message=自动发送预设文本
             {"type": "tryon", "label": "查看上身效果图", "sku_id": sku.id},
             {"type": "message", "label": "适合什么尺码？", "text": f"我想买{sku.name}，适合什么尺码？"},
             {"type": "message", "label": "搭配建议", "text": f"{sku.name}有什么搭配建议？"},
@@ -259,6 +283,7 @@ async def introduce_product(db: AsyncSession, session_id: str, user_id: str, sku
 async def process_chat_message(
     db: AsyncSession, session_id: str, user_id: str, content: str, *, skip_user_save: bool = False
 ) -> dict:
+    """处理纯文本消息，按关键词优先级路由到试穿/介绍/目录/FAQ/LangGraph。"""
     session = await db.get(ChatSession, session_id)
     if session and session.title == "新的对话":
         session.title = content[:20] + ("..." if len(content) > 20 else "")
@@ -266,6 +291,7 @@ async def process_chat_message(
     if not skip_user_save:
         await save_message(db, session_id, "user", content)
 
+    # 试穿意图：关键词命中后从文本或会话上下文定位 SKU
     tryon_kw = ("试穿", "试试", "上身", "效果图", "穿搭", "穿上")
     if any(k in content for k in tryon_kw):
         sku = await find_sku_by_text(db, content) or await find_sku_from_context(db, session_id)
@@ -298,7 +324,7 @@ async def process_chat_message(
         lines.append("\n右侧可浏览商品图，点击即可咨询；也可直接发商品图片给我识别～")
         reply = "\n".join(lines)
         meta = {
-            "type": "catalog",
+            "type": "catalog",  # 前端展示类目摘要，引导用户去右侧面板浏览
             "categories": [{"name": g["name"], "count": g["count"]} for g in cat["categories"]],
             "actions": [
                 {"type": "message", "label": "虚拟试穿效果图", "text": "我想试穿这件衣服"},
@@ -355,6 +381,7 @@ async def process_combined_message(
     image_bytes: bytes | None = None,
     filename: str = "paste.png",
 ) -> dict:
+    """处理图文组合消息：先 dHash 同款识别，再相似款推荐，最后回退文本路由。"""
     session = await db.get(ChatSession, session_id)
     text = (content or "").strip()
     img_url = None
@@ -380,9 +407,12 @@ async def process_combined_message(
 
     if image_bytes:
         result = await match_image_to_sku(db, image_bytes)
+        # match：dHash 同款识别结果，含 id、distance（汉明距离，越小越像，≤12 视为同款）
         match = result.get("match")
+        # similar_intent：用户是否在找「类似/同款」而非认店内已有商品（如「有类似的衣服吗」）
         similar_intent = wants_similar_match(text)
 
+        # 非「找类似」意图时优先做同款 dHash 精确匹配
         if match and not similar_intent:
             sku = await db.get(Sku, match["id"])
             if sku:
@@ -395,27 +425,28 @@ async def process_combined_message(
                     f"标准身材参考：身高 **{int(body['height_cm'])}cm** / 体重 **{int(body['weight_kg'])}kg**"
                 )
                 meta = build_product_intro_meta(sku, parse_body_from_model_attrs(sku.model_attrs))
-                meta["type"] = "product_match"
-                meta["distance"] = match.get("distance")
+                meta["type"] = "product_match"  # 发图命中店内正品，卡片样式与 product_intro 类似
+                meta["distance"] = match.get("distance")  # 匹配可信度，前端可选展示
                 await save_message(db, session_id, "assistant", reply, metadata=meta)
                 return {"reply": reply, "metadata": meta}
 
+        # 同款未命中或用户明确要找类似款 → 视觉模型 + 启发式推荐
         similar = await find_similar_product(db, image_bytes)
         if similar and similar.get("id"):
             sku = await db.get(Sku, similar["id"])
             if sku:
                 profile = await get_user_profile(db, user_id)
                 body = resolve_user_body(profile, sku)
-                reason = similar.get("reason") or ""
+                reason = similar.get("reason") or ""  # 推荐理由，如「同为碎花连衣裙」
                 reply = build_similar_product_reply(sku, body, user_text=text, reason=reason)
                 meta = build_similar_product_meta(
                     sku, parse_body_from_model_attrs(sku.model_attrs),
-                    similarity=similar.get("similarity"),
+                    similarity=similar.get("similarity"),  # 0~1 相似度，供前端展示
                     reason=reason,
                 )
                 if similar.get("distance") is not None:
                     meta["distance"] = similar["distance"]
-                meta["match_method"] = similar.get("method")
+                meta["match_method"] = similar.get("method")  # vision / heuristic，匹配算法来源
                 await save_message(db, session_id, "assistant", reply, metadata=meta)
                 return {"reply": reply, "metadata": meta}
 
@@ -466,7 +497,7 @@ async def start_tryon_for_sku(
     gallery = await get_tryon_gallery(db, sku_id)
     if gallery:
         body_note = "（使用您的身材数据）" if not body["is_default"] else "（使用运营台默认标准身材）"
-        primary = gallery[0]
+        primary = gallery[0]  # 优先 M 系列模特上身图，无则回退 H 主图
         if primary.is_model_shot:
             reply = (
                 f"亲亲，这是 **{name}** 的模特上身效果图{body_note}～\n"
@@ -494,14 +525,14 @@ async def start_tryon_for_sku(
         "运营台尚未生成模特上身图，请先在运营台完成「生成图片」后再查看试穿效果。"
     )
     meta = {
-        "type": "tryon_result",
+        "type": "tryon_result",  # 前端渲染试穿图画廊
         "sku_id": sku_id,
         "sku_name": name,
-        "image_url": None,
-        "gallery_urls": [],
-        "is_model_shot": False,
+        "image_url": None,  # 主图 URL，无图时为 None
+        "gallery_urls": [],  # 多张上身图 URL 列表（M1-M5 等）
+        "is_model_shot": False,  # False 表示还没有真正的模特上身图
         "body": body,
-        "pending_generation": True,
+        "pending_generation": True,  # 提示用户需先在运营台出图
         "actions": [
             {"type": "message", "label": "适合什么尺码？", "text": f"我想买{name}，适合什么尺码？"},
         ],

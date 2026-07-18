@@ -1,3 +1,4 @@
+"""统一 API 成功响应封装：{code: 200, message, data}。"""
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 

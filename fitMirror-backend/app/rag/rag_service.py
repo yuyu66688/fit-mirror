@@ -1,3 +1,4 @@
+"""RAG 问答服务：向量检索知识库片段 → LLM 生成简洁客服回复。"""
 import asyncio
 
 from app.rag.milvus_store import search_documents
@@ -5,6 +6,7 @@ from app.utils.factory import get_chat_model, has_llm_configured
 
 
 class RagService:
+    """检索增强生成：先 search_documents 取 top-k 片段，再调用 LLM 组织回答。"""
     def query(self, question: str) -> str:
         docs = search_documents(question, k=3)
         if not docs:

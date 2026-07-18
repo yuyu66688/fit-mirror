@@ -1,3 +1,4 @@
+"""SKU 数据库记录与 pipeline ProductInput / Config 之间的桥接转换。"""
 import os
 from pathlib import Path
 
@@ -31,6 +32,7 @@ def build_pipeline_config(
 
 
 def sku_to_product_input(sku: Sku, workspace: Path | None = None) -> ProductInput:
+    """将 Sku ORM 对象转为流水线输入，源图优先用 source_image_path，回退 workspace/original.png。"""
     ws = workspace or sku_workspace_dir(sku.id)
     image_path = resolve_storage_path(sku.source_image_path)
     if not image_path or not image_path.exists():

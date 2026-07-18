@@ -1,3 +1,4 @@
+"""基于 IP 的内存限流，通过环境变量 RATE_LIMIT_ENABLED=true 开启。"""
 import os
 import time
 from collections import defaultdict

@@ -1,3 +1,4 @@
+"""运营流水线图执行器：封装 Stage1→Stage2→Stage3→出图 的分段调用。"""
 import asyncio
 
 from app.graph.state import FitMirrorState

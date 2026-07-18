@@ -1,3 +1,4 @@
+"""启动时打印服务配置摘要（数据库、LLM、向量库、存储路径等）。"""
 import os
 
 from app.core.logger_handler import logger

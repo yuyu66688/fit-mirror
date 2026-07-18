@@ -1,3 +1,4 @@
+"""应用启动后的后台预热任务（向量库连接等），不阻塞主请求。"""
 import asyncio
 
 from app.core.logger_handler import logger

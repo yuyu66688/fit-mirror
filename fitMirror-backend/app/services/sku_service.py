@@ -1,3 +1,5 @@
+"""SKU CRUD 与 workspace 初始化：创建时分配独立工作目录与上传路径。"""
+"""SKU CRUD 与 workspace 初始化：创建时分配独立工作目录与上传路径。"""
 import hashlib
 import json
 import uuid

@@ -1,3 +1,8 @@
+"""【已废弃】早期合并版 ORM 定义，与 sku.py / chat_history.py / knowledge_doc.py 重复。
+
+当前项目未引用本文件，实际建表以 app/models/sku.py 等拆分文件为准。
+保留仅供对照，后续可删除。
+"""
 import uuid
 from datetime import datetime
 
@@ -5,6 +10,8 @@ from sqlalchemy import JSON, DateTime, ForeignKey, Integer, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
+
+# noqa: 以下类定义已迁移至独立模块，请勿在新代码中 import 本文件
 
 
 class Sku(Base):

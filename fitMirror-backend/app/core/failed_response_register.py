@@ -1,3 +1,4 @@
+"""全局异常处理器注册：将 AppException 与未捕获异常转为统一 JSON 格式。"""
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 

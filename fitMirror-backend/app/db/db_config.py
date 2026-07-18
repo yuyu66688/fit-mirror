@@ -1,3 +1,4 @@
+"""MySQL 异步数据库配置：引擎、会话工厂与 FastAPI Depends 注入。"""
 import os
 from pathlib import Path
 
@@ -47,6 +48,7 @@ async def init_db() -> None:
 
 
 async def get_db():
+    """FastAPI 依赖：请求结束时自动 commit，异常时 rollback。"""
     async with AsyncSessionLocal() as session:
         try:
             yield session

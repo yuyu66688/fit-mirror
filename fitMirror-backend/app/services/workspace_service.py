@@ -1,4 +1,13 @@
-"""读取 SKU workspace 产物（product/campaign/prompts/图片）"""
+"""读取 SKU workspace 产物（product/campaign/prompts/图片），并协调 DB 与文件系统状态。
+
+workspace 目录结构（每个 SKU 独立）：
+  product.json   — Stage1 产品分析
+  campaign.json  — Stage2 营销策略
+  prompts.json   — Stage3 提示词（H1-H5 / D1-D9 / M1-M5）
+  *.png          — 出图产物
+
+reconcile_job_status 负责修复后台任务中断后 DB 状态与 workspace 文件不一致的问题。
+"""
 from __future__ import annotations
 
 import json
@@ -68,14 +77,18 @@ def sync_workspace_images_to_job(workspace: Path, output_dir: Path, mode: str) -
 def compute_image_progress(ws: Path, mode: str, prompts: dict | None) -> dict:
     """根据 workspace 已有 PNG 计算图片生成进度（含 product_ref）。"""
     prompts = prompts if isinstance(prompts, dict) else {}
+    # modules：当前出图模式（hero/detail/lookbook）应生成的图片模块列表
     modules = get_modules_for_mode(mode)
+    # hero_codes：prompts.json 里已有提示词的模块编号，如 H1、M2
     hero_codes = [m.code for m in modules if m.code in prompts]
 
+    # codes：本次任务期望产出的全部图片编号（含 product_ref 参考图）
     codes: list[str] = []
     if hero_codes:
         codes.append("product_ref")
     codes.extend(hero_codes)
 
+    # done_codes：workspace 里已经生成好的 PNG 对应编号
     done_codes: list[str] = []
     for code in codes:
         p = ws / ("product_ref.png" if code == "product_ref" else f"{code}.png")
@@ -85,15 +98,16 @@ def compute_image_progress(ws: Path, mode: str, prompts: dict | None) -> dict:
     total = len(codes)
     done = len(done_codes)
     return {
-        "done": done,
-        "total": total,
-        "codes": done_codes,
-        "complete": total > 0 and done >= total,
+        "done": done,  # 已生成张数
+        "total": total,  # 应生成总张数
+        "codes": done_codes,  # 已完成的编号列表，运营台进度条可逐个勾选
+        "complete": total > 0 and done >= total,  # 是否全部出完
         "percent": round(done / total * 100) if total else 0,
     }
 
 
 async def get_workspace_bundle(db: AsyncSession, sku_id: str) -> dict:
+    """聚合运营台所需的全部 workspace 数据，含产物 JSON、图片列表与任务状态。"""
     ws = sku_workspace_dir(sku_id)
     product = _safe_read(ws / "product.json")
     campaign = _safe_read(ws / "campaign.json")
@@ -141,18 +155,18 @@ async def get_workspace_bundle(db: AsyncSession, sku_id: str) -> dict:
     )
 
     return {
-        "workspace": str(ws),
-        "product": product,
+        "workspace": str(ws),  # 磁盘目录绝对路径，调试/运维用
+        "product": product,  # Stage1 原始 JSON
         "product_name": (product or {}).get("product_name") if isinstance(product, dict) else None,
-        "campaign": campaign,
-        "campaign_sections": _campaign_sections(campaign),
-        "prompts": prompts,
-        "prompt_list": prompt_list,
-        "images": images,
-        "image_progress": image_progress,
+        "campaign": campaign,  # Stage2 原始 JSON
+        "campaign_sections": _campaign_sections(campaign),  # 转成带中文 label 的列表，前端直接渲染
+        "prompts": prompts,  # Stage3 原始 JSON，key 为 H1/D1/M1 等
+        "prompt_list": prompt_list,  # prompts 的有序扁平列表，运营台表格展示用
+        "images": images,  # 已生成图片 URL 列表，优先 DB，回退扫 workspace
+        "image_progress": image_progress,  # 出图进度 {done, total, complete, ...}
         "latest_job": _job_dict(latest_job) if latest_job else None,
-        "has_campaign": bool(campaign),
-        "has_prompts": bool(prompt_list),
+        "has_campaign": bool(campaign),  # 是否已完成 Stage2，控制「确认策略」按钮
+        "has_prompts": bool(prompt_list),  # 是否已有提示词，控制进入出图阶段
         "has_images": image_progress.get("complete") or bool(images),
     }
 
@@ -203,7 +217,13 @@ def _is_image_generation_stage(job: GenerationJob) -> bool:
 
 
 async def reconcile_job_status(db: AsyncSession, sku_id: str, job: GenerationJob) -> None:
-    """修复后台任务与 workspace 文件不一致的 job 状态。"""
+    """修复后台任务与 workspace 文件不一致的 job 状态。
+
+    常见修复场景：
+      - workspace 图片已全部生成但 DB 仍为 running/paused → done
+      - DB 标记 done 但图片未齐 → paused + images_partial
+      - running 但 campaign/prompts 文件已落盘 → paused 等待确认
+    """
     ws = sku_workspace_dir(sku_id)
     has_campaign = (ws / "campaign.json").exists()
     has_prompts = (ws / "prompts.json").exists()
@@ -269,6 +289,7 @@ async def reconcile_job_status(db: AsyncSession, sku_id: str, job: GenerationJob
 
 
 def _collect_db_images(records) -> list[dict]:
+    """从 GeneratedImage 表收集图片，优先使用 DB 记录（含 job 关联）。"""
     images = []
     seen_codes: set[str] = set()
     for img in records:
@@ -286,6 +307,7 @@ def _collect_db_images(records) -> list[dict]:
 
 
 def _collect_workspace_images(ws: Path, sku_id: str, job_id: str | None) -> list[dict]:
+    """DB 无记录时回退扫描 workspace 目录下的 PNG 文件。"""
     images = []
     patterns = ["H*.png", "D*.png", "M*.png", "product_ref.png", "lookbook_ref.png"]
     seen = set()

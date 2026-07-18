@@ -1,3 +1,7 @@
+"""知识库文档管理：上传解析 → 分块 → 向量化 → 持久化。
+
+支持 doc_type：faq（常见问题）、script（客服话术）、policy（政策）、product（商品说明）。
+"""
 import hashlib
 import re
 import uuid
@@ -18,6 +22,7 @@ def _md5(data: bytes) -> str:
 
 
 def _split_text(text: str, chunk_size: int = 500) -> list[str]:
+    """按段落边界分块，单块不超过 chunk_size 字符，供向量检索使用。"""
     parts = re.split(r"\n{2,}", text)
     chunks, buf = [], ""
     for p in parts:
@@ -33,6 +38,7 @@ def _split_text(text: str, chunk_size: int = 500) -> list[str]:
 
 
 class KnowledgeService:
+    """知识库 CRUD：文件存储 + 向量索引 + MySQL 元数据。"""
     def __init__(self, db: AsyncSession):
         self.db = db
 

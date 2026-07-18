@@ -1,3 +1,8 @@
+"""知识库向量存储：支持 Milvus 语义检索与内存关键词检索两种后端。
+
+环境变量 USE_MILVUS=true 时尝试连接 Milvus；失败或无 embedding 配置时
+自动降级为 InMemoryVectorStore（关键词匹配，持久化到 storage/vectors/kb_index.json）。
+"""
 import json
 import os
 import re
@@ -15,6 +20,7 @@ INDEX_PATH = Path(__file__).resolve().parents[2] / "storage" / "vectors" / "kb_i
 
 
 class InMemoryVectorStore:
+    """基于关键词重叠评分的内存向量库，不依赖 embedding 模型，适合开发/演示环境。"""
     def __init__(self):
         self._load()
 
@@ -89,6 +95,7 @@ def _use_milvus() -> bool:
 
 
 def get_vector_store():
+    """获取向量存储实例：Milvus 可用时返回语义检索，否则返回内存关键词检索。"""
     global _milvus
     if not _use_milvus():
         return _memory_store
@@ -143,7 +150,7 @@ def delete_by_kb_doc_id(kb_doc_id: str) -> int:
     store = get_vector_store()
     if isinstance(store, InMemoryVectorStore):
         return store.delete_by_kb_doc_id(kb_doc_id)
-    delete_by_ids([])  # milvus: rely on ids from DB
+    delete_by_ids([])  # Milvus 路径暂不支持按 kb_doc_id 批量删除，依赖 DB 中 milvus_ids
     return 0
 
 

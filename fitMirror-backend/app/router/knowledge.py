@@ -1,6 +1,9 @@
+"""知识库管理 API：文档上传、列表、预览、删除与向量库统计。"""
+"""知识库管理 API：文档上传、列表、预览、删除与向量库统计。"""
 from pathlib import Path
+from typing import Annotated
 
-from fastapi import APIRouter, Depends, File, Form, UploadFile
+from fastapi import APIRouter, Depends, File, Form, Path, Query, UploadFile
 from fastapi.responses import FileResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -18,7 +21,11 @@ def get_knowledge_service(db: AsyncSession = Depends(get_db)) -> KnowledgeServic
     return KnowledgeService(db)
 
 
-@knowledge_router.get("/types")
+@knowledge_router.get(
+    "/types",
+    summary="文档类型列表",
+    description="返回知识库支持的文档类型：FAQ、话术、政策、商品说明。",
+)
 async def knowledge_types():
     return success_response(data=[
         {"value": "all", "label": "全部"},
@@ -29,9 +36,13 @@ async def knowledge_types():
     ])
 
 
-@knowledge_router.get("/list")
+@knowledge_router.get(
+    "/list",
+    summary="知识库文档列表",
+    description="按类型筛选已上传文档，返回向量库条目总数。",
+)
 async def list_knowledge(
-    doc_type: str = "all",
+    doc_type: Annotated[str, Query(description="文档类型：all / faq / script / policy / product")] = "all",
     svc: KnowledgeService = Depends(get_knowledge_service),
 ):
     docs = await svc.list_docs(None if doc_type == "all" else doc_type)
@@ -43,8 +54,15 @@ async def list_knowledge(
     })
 
 
-@knowledge_router.get("/{doc_id}/preview")
-async def preview_knowledge(doc_id: str, svc: KnowledgeService = Depends(get_knowledge_service)):
+@knowledge_router.get(
+    "/{doc_id}/preview",
+    summary="预览文档内容",
+    description="在线预览知识库文档正文（解析后的文本/Markdown）。",
+)
+async def preview_knowledge(
+    doc_id: Annotated[str, Path(description="文档 ID")],
+    svc: KnowledgeService = Depends(get_knowledge_service),
+):
     try:
         data = await svc.get_preview(doc_id)
         return success_response(data=data)
@@ -52,8 +70,16 @@ async def preview_knowledge(doc_id: str, svc: KnowledgeService = Depends(get_kno
         raise AppException(str(e), 404)
 
 
-@knowledge_router.get("/{doc_id}/download")
-async def download_knowledge(doc_id: str, svc: KnowledgeService = Depends(get_knowledge_service)):
+@knowledge_router.get(
+    "/{doc_id}/download",
+    summary="下载原始文件",
+    description="下载知识库文档的原始上传文件。",
+    responses={200: {"description": "原始文件"}, 404: {"description": "文档不存在"}},
+)
+async def download_knowledge(
+    doc_id: Annotated[str, Path(description="文档 ID")],
+    svc: KnowledgeService = Depends(get_knowledge_service),
+):
     doc = await svc.get_doc(doc_id)
     if not doc:
         raise AppException("文件不存在", 404)
@@ -65,10 +91,17 @@ async def download_knowledge(doc_id: str, svc: KnowledgeService = Depends(get_kn
     return FileResponse(path, filename=doc.title)
 
 
-@knowledge_router.post("/upload")
+@knowledge_router.post(
+    "/upload",
+    summary="上传知识库文档",
+    description=(
+        "上传 txt / md / pdf / docx 文档，自动解析分块并写入向量索引。"
+        "上传后 AI 客服 FAQ 路径可检索到相关内容。限流：5 次/分钟。"
+    ),
+)
 async def upload_knowledge(
-    file: UploadFile = File(...),
-    doc_type: str = Form("faq"),
+    file: UploadFile = File(..., description="文档文件"),
+    doc_type: Annotated[str, Form(description="文档类型：faq / script / policy / product")] = "faq",
     svc: KnowledgeService = Depends(get_knowledge_service),
     _: None = rate_limit(5, 60),
 ):
@@ -83,8 +116,15 @@ async def upload_knowledge(
     return success_response(data=svc.doc_to_dict(doc))
 
 
-@knowledge_router.delete("/{doc_id}")
-async def delete_knowledge(doc_id: str, svc: KnowledgeService = Depends(get_knowledge_service)):
+@knowledge_router.delete(
+    "/{doc_id}",
+    summary="删除知识库文档",
+    description="删除文档文件及对应向量索引条目。",
+)
+async def delete_knowledge(
+    doc_id: Annotated[str, Path(description="文档 ID")],
+    svc: KnowledgeService = Depends(get_knowledge_service),
+):
     ok = await svc.delete_doc(doc_id)
     if not ok:
         raise AppException("文档不存在", 404)

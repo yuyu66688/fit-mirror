@@ -1,3 +1,10 @@
+"""运营视觉生成任务编排：创建/恢复/暂停 Job，驱动 OpsGraphRunner。
+
+任务状态机：pending → running → paused（人工确认）→ done / failed
+暂停节点：campaign（营销策略）→ prompts（提示词）→ images（出图）
+
+同一 SKU 通过 sku_generation_lock 保证同时仅有一个运行中任务。
+"""
 import asyncio
 from contextlib import asynccontextmanager
 from datetime import datetime
@@ -20,6 +27,7 @@ _sku_locks_guard = asyncio.Lock()
 
 @asynccontextmanager
 async def sku_generation_lock(sku_id: str):
+    """按 SKU 粒度的 asyncio 锁，防止并发 start/resume 导致重复出图。"""
     async with _sku_locks_guard:
         if sku_id not in _sku_locks:
             _sku_locks[sku_id] = asyncio.Lock()
@@ -64,6 +72,7 @@ async def run_ops_start(
     sku: Sku,
     stop_at: str = "campaign",
 ) -> GenerationJob:
+    """首次启动流水线，执行 Stage1+Stage2 后在 stop_at 节点暂停等待确认。"""
     workspace = sku_workspace_dir(sku.id)
     state: FitMirrorState = {
         "thread_id": job.graph_thread_id,
@@ -84,9 +93,12 @@ async def run_ops_start(
         await sku_service.save_artifact(db, sku.id, 2, normalize_stored_path(workspace / "campaign.json"))
 
     job.status = "paused"
+    # current_node：运营台当前停在哪一步，决定 resume 时从哪继续
     job.current_node = result.get("awaiting_confirm") or "campaign"
+    # progress_json：持久化到 DB 的进度快照；awaiting_confirm 与 current_node 通常一致
     job.progress_json = {"stage": job.current_node, "awaiting_confirm": job.current_node}
     sku.status = "analyzed"
+    # awaiting_confirm：内存进度（SSE 用），告知前端正在等人工点「确认」
     set_job_progress(job.id, status="paused", awaiting_confirm=job.current_node)
     return job
 
@@ -97,6 +109,7 @@ async def run_ops_resume(
     sku: Sku,
     action: str,
 ) -> GenerationJob:
+    """恢复暂停任务：confirm 进入下一阶段，regenerate 重新生成当前阶段。"""
     from app.pipeline.json_utils import read_json
 
     workspace = sku_workspace_dir(sku.id)
@@ -159,6 +172,7 @@ async def run_ops_resume(
         )
         existing_codes = {img.image_code for img in existing_job_result.scalars().all()}
 
+        # 将新生成的 PNG 写入 GeneratedImage，按 image_code 去重（job 级 + sku 级）
         for path in result.get("generated_image_paths") or []:
             p = Path(path)
             if not p.exists():
@@ -223,6 +237,7 @@ async def ensure_paused_job(
     node: str,
     mode: str = "hero",
 ) -> GenerationJob:
+    """运营台进入 SKU 时确保存在可轮询的暂停态 Job，必要时根据 workspace 文件修复状态。"""
     from app.services.workspace_service import get_latest_job, get_workspace_bundle
 
     bundle = await get_workspace_bundle(db, sku_id)

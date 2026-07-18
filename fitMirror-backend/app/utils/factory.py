@@ -1,3 +1,4 @@
+"""LLM / Embedding / OpenAI 客户端工厂，按环境变量切换 Ollama / OpenAI / DashScope。"""
 import os
 
 from dotenv import load_dotenv
@@ -53,6 +54,7 @@ class DashScopeEmbeddings(Embeddings):
 
 
 def get_chat_model() -> BaseChatModel | None:
+    """获取对话模型实例，未配置 API Key 时返回 None。"""
     llm_type = os.getenv("LLM_TYPE", os.getenv("API_PROVIDER", "OPENAI")).upper()
     if llm_type == "OLLAMA":
         return ChatOllama(
@@ -69,6 +71,7 @@ def get_chat_model() -> BaseChatModel | None:
 
 
 def get_embeddings() -> Embeddings | None:
+    """获取 Embedding 模型，RAG 向量检索与 Milvus 依赖此配置。"""
     embed_type = os.getenv("EMBED_TYPE", os.getenv("API_PROVIDER", "OPENAI")).upper()
     if embed_type == "OLLAMA":
         return OllamaEmbeddings(

@@ -36,7 +36,11 @@ def find_best_match(
     *,
     max_distance: int = 12,
 ) -> dict | None:
-    """candidates: [{sku_id, image_hash, ...}]"""
+    """在 candidates（即 catalog hash_index）中找与用户图最接近的 SKU。
+
+    max_distance：汉明距离阈值，超过则视为无匹配（默认 12，64 位哈希约允许 18% 位不同）
+    返回 dict 含 id、image_hash、distance 等，distance 越小两张图越像。
+    """
     ranked = find_top_matches(query_hash, candidates, top_k=1, max_distance=max_distance)
     return ranked[0] if ranked else None
 
@@ -57,6 +61,7 @@ def find_top_matches(
         d = hamming_distance(query_hash, h)
         if max_distance is not None and d > max_distance:
             continue
+        # distance：两张图 dHash 的汉明距离，0=完全相同，越大差异越大
         scored.append({**c, "distance": d})
     scored.sort(key=lambda x: x["distance"])
     return scored[:top_k]

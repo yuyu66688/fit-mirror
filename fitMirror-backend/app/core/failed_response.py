@@ -1,3 +1,4 @@
+"""统一 API 错误响应与业务异常 AppException。"""
 from fastapi import HTTPException
 from fastapi.responses import JSONResponse
 

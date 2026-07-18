@@ -1,3 +1,8 @@
+"""fitMirror 后端入口：FastAPI 应用装配、路由注册与启动初始化。
+
+启动流程：加载 .env → 注册中间件与异常处理 → 挂载静态存储目录 →
+startup 时检查 MySQL、建表、后台预热向量库。
+"""
 import time
 from pathlib import Path
 
@@ -16,12 +21,18 @@ from app.router.generation import generation_router
 from app.router.health import health_router, images_router
 from app.router.metadata import metadata_router
 from app.router.knowledge import knowledge_router
+from app.router.openapi_tags import API_DESCRIPTION, API_TAGS
 from app.router.sku import sku_router
 from app.utils.path_tool import STORAGE_ROOT, ensure_storage_dirs
 
 load_dotenv(Path(__file__).parent / ".env")
 
-app = FastAPI(title="fitMirror API", version="0.1.0")
+app = FastAPI(
+    title="fitMirror API",
+    version="0.1.0",
+    description=API_DESCRIPTION,
+    openapi_tags=API_TAGS,
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -69,6 +80,6 @@ async def startup():
     log_startup_banner()
 
 
-@app.get("/")
+@app.get("/", summary="API 根路径", description="返回服务名称与 Swagger 文档入口。")
 async def root():
     return {"message": "fitMirror API", "docs": "/docs"}
