@@ -1,4 +1,4 @@
-"""用户发图找店内相似款：视觉模型优先，dHash + 文本启发式兜底。"""
+"""用户发图找店内相似款：先尽量命中“像这件”的业务意图，再给出可解释的店内推荐。"""
 
 from __future__ import annotations
 
@@ -29,6 +29,7 @@ LIGHT_AVG_RGB = 175
 
 
 def wants_similar_match(text: str) -> bool:
+    """判断用户是不是在找“类似款/同款”，而不是精确询问某一件商品。"""
     t = (text or "").strip()
     if not t:
         return False
@@ -36,11 +37,13 @@ def wants_similar_match(text: str) -> bool:
 
 
 def encode_image_bytes(image_bytes: bytes, mime: str = "image/png") -> str:
+    """把本地图片转成可喂给多模态模型的 data URL。"""
     b64 = base64.b64encode(image_bytes).decode("ascii")
     return f"data:{mime};base64,{b64}"
 
 
 def _image_lightness(image_bytes: bytes) -> float:
+    """计算图片的平均亮度，用来粗略判断偏浅色还是偏深色。"""
     img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
     img.thumbnail((128, 128))
     px = list(img.getdata())
@@ -50,7 +53,7 @@ def _image_lightness(image_bytes: bytes) -> float:
 
 
 def _heuristic_pick(catalog_items: list[dict], image_bytes: bytes, ranked: list[dict]) -> dict | None:
-    """无视觉模型时，结合 dHash 排序与商品文案/明暗启发式。"""
+    """无视觉模型时，结合 dHash 排序与商品文案/明暗启发式挑一个最像的款。"""
     if not ranked:
         return None
 
@@ -96,6 +99,7 @@ def _heuristic_pick(catalog_items: list[dict], image_bytes: bytes, ranked: list[
 
 
 def _guess_reason(item: dict, lightness: float) -> str:
+    """根据商品风格和图片亮度，生成一条可读的推荐理由。"""
     name = item.get("name") or item.get("sku_code") or "这款"
     category = item.get("category") or ""
     if any(h in f"{name} {category}" for h in FLORAL_HINTS) and lightness >= LIGHT_AVG_RGB:
@@ -110,6 +114,7 @@ def _vision_match_similar(
     catalog_items: list[dict],
     sku_records: dict[str, Sku],
 ) -> dict | None:
+    """调用视觉模型做“找相似款”决策，适合用户明确发图比款的场景。"""
     from app.pipeline.client import build_client, call_json_model
     from app.pipeline.config import load_config
     from app.pipeline.image_utils import encode_image
@@ -203,6 +208,7 @@ def _vision_match_similar(
 
 
 async def find_similar_product(db: AsyncSession, image_bytes: bytes) -> dict | None:
+    """为发图咨询返回店内最像的商品，视觉模型失败时自动退回启发式排序。"""
     catalog = await build_catalog(db)
     items = catalog.get("items") or []
     if not items:

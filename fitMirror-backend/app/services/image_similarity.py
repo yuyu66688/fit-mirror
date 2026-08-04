@@ -9,6 +9,7 @@ from PIL import Image
 
 
 def compute_dhash(image_bytes: bytes | None = None, path: str | Path | None = None, size: int = 8) -> str:
+    """把图片压成 dHash 指纹，用于后续做相似度检索。"""
     if image_bytes:
         img = Image.open(io.BytesIO(image_bytes))
     elif path and Path(path).exists():
@@ -25,6 +26,7 @@ def compute_dhash(image_bytes: bytes | None = None, path: str | Path | None = No
 
 
 def hamming_distance(a: str, b: str) -> int:
+    """计算两个等长 dHash 字符串的汉明距离。"""
     if not a or not b or len(a) != len(b):
         return 999
     return sum(c1 != c2 for c1, c2 in zip(a, b))
@@ -36,11 +38,7 @@ def find_best_match(
     *,
     max_distance: int = 12,
 ) -> dict | None:
-    """在 candidates（即 catalog hash_index）中找与用户图最接近的 SKU。
-
-    max_distance：汉明距离阈值，超过则视为无匹配（默认 12，64 位哈希约允许 18% 位不同）
-    返回 dict 含 id、image_hash、distance 等，distance 越小两张图越像。
-    """
+    """在候选商品里找与用户图片最接近的单个 SKU。"""
     ranked = find_top_matches(query_hash, candidates, top_k=1, max_distance=max_distance)
     return ranked[0] if ranked else None
 
@@ -52,7 +50,7 @@ def find_top_matches(
     top_k: int = 3,
     max_distance: int | None = None,
 ) -> list[dict]:
-    """按汉明距离升序返回最相似的候选 SKU。"""
+    """按汉明距离从小到大返回最相似的若干候选。"""
     scored: list[dict] = []
     for c in candidates:
         h = c.get("image_hash") or ""

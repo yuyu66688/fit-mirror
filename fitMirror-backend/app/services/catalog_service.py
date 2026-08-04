@@ -10,11 +10,12 @@ from app.services.image_similarity import compute_dhash
 
 
 def _image_url(sku_id: str) -> str:
+    """生成 SKU 主图的对外访问地址。"""
     return f"/api/sku/{sku_id}/image"
 
 
 async def ensure_sku_hash(db: AsyncSession, sku: Sku) -> str | None:
-    """确保 SKU 有感知哈希（dHash），供客服发图识货时与店铺商品比对。"""
+    """为 SKU 补齐并缓存 dHash，供后续发图识货时比对。"""
     # sku.metadata_：Sku 表的 JSON 扩展字段（ORM 名 metadata_，库列名 metadata）
     # 用来存不常查、但跟商品绑定的辅助信息；这里主要缓存 image_hash，避免每次建目录都重算
     meta = dict(sku.metadata_ or {})
@@ -44,7 +45,7 @@ async def ensure_sku_hash(db: AsyncSession, sku: Sku) -> str | None:
 
 
 async def build_catalog(db: AsyncSession) -> dict:
-    """构建客服侧商品目录，返回 categories / items / hash_index 供前端面板与识图使用。"""
+    """构建客服侧商品目录，顺带整理出可用于识图的 hash_index。"""
     result = await db.execute(select(Sku).order_by(Sku.created_at.desc()))
     skus = list(result.scalars().all())
     # by_category：按一级类目分组，供右侧商品面板按类目折叠展示
@@ -89,7 +90,7 @@ async def build_catalog(db: AsyncSession) -> dict:
 
 
 async def match_image_to_sku(db: AsyncSession, image_bytes: bytes) -> dict:
-    """用户发图后，在店内找 dHash 最接近的商品（同款识别）。"""
+    """用户发图后，用 dHash 在店内找最接近的同款商品。"""
     from app.services.image_similarity import find_best_match
 
     catalog = await build_catalog(db)

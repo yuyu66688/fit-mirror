@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.knowledge_doc import KnowledgeDoc
 from app.rag.document_parser import extract_text, preview_text
+from app.rag.pdf_structured_parser import parse_pdf_structured
 from app.utils.path_tool import KNOWLEDGE_DIR, normalize_stored_path, path_exists, resolve_storage_path
 
 DOC_TYPES = ("faq", "script", "policy", "product")
@@ -66,20 +67,44 @@ class KnowledgeService:
         path = KNOWLEDGE_DIR / safe_name
         path.write_bytes(content)
 
-        text = extract_text(filename, content)
-        if not text.strip():
-            raise ValueError("无法从文件中提取文本内容")
-        chunks = _split_text(text)
-
         from app.rag.milvus_store import add_documents
 
-        vector_meta = {
-            "title": filename,
-            "doc_type": doc_type,
-            "kb_doc_id": doc_id,
-            "filename": filename,
-        }
-        ids = add_documents(chunks, metadata=vector_meta)
+        if Path(filename).suffix.lower() == ".pdf":
+            # 新版 PDF：先做版面分析，再按章节/段落重组，保留图片占位符和坐标元数据。
+            structured_docs = parse_pdf_structured(content, filename)
+            if structured_docs:
+                ids = []
+                for doc in structured_docs:
+                    meta = {
+                        "title": filename,
+                        "doc_type": doc_type,
+                        "kb_doc_id": doc_id,
+                        "filename": filename,
+                        **doc.metadata,
+                    }
+                    ids.extend(add_documents([doc.page_content], metadata=meta))
+            else:
+                text = extract_text(filename, content)
+                if not text.strip():
+                    raise ValueError("无法从文件中提取文本内容")
+                ids = add_documents(_split_text(text), metadata={
+                    "title": filename,
+                    "doc_type": doc_type,
+                    "kb_doc_id": doc_id,
+                    "filename": filename,
+                })
+        else:
+            text = extract_text(filename, content)
+            if not text.strip():
+                raise ValueError("无法从文件中提取文本内容")
+            chunks = _split_text(text)
+            vector_meta = {
+                "title": filename,
+                "doc_type": doc_type,
+                "kb_doc_id": doc_id,
+                "filename": filename,
+            }
+            ids = add_documents(chunks, metadata=vector_meta)
 
         doc = KnowledgeDoc(
             id=doc_id,

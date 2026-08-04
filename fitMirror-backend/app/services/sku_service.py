@@ -1,5 +1,4 @@
-"""SKU CRUD 与 workspace 初始化：创建时分配独立工作目录与上传路径。"""
-"""SKU CRUD 与 workspace 初始化：创建时分配独立工作目录与上传路径。"""
+"""SKU 运营资料管理：负责建档、更新、落盘上传图，并初始化对应 workspace。"""
 import hashlib
 import json
 import uuid
@@ -20,6 +19,7 @@ from app.utils.path_tool import (
 
 
 async def list_skus(db: AsyncSession, page: int = 1, size: int = 100) -> tuple[list[Sku], int]:
+    """按创建时间倒序返回 SKU 列表，给后台运营页做分页展示。"""
     from sqlalchemy import func, select
 
     offset = (page - 1) * size
@@ -47,6 +47,7 @@ async def update_sku(
     image_bytes: bytes | None = None,
     image_filename: str = "original.png",
 ) -> Sku | None:
+    """更新 SKU 基础信息；若重新上传主图，会同步刷新文件路径和 image_hash。"""
     sku = await get_sku(db, sku_id)
     if not sku:
         return None
@@ -90,6 +91,7 @@ async def update_sku(
 
 
 async def get_sku(db: AsyncSession, sku_id: str) -> Sku | None:
+    """按主键读取 SKU，供编辑、详情页和后续流水线复用。"""
     return await db.get(Sku, sku_id)
 
 
@@ -110,6 +112,7 @@ async def create_sku(
     image_bytes: bytes | None = None,
     image_filename: str = "original.png",
 ) -> Sku:
+    """创建 SKU 并初始化运营工作区，保证后续分析/出图有独立落盘位置。"""
     sku = Sku(
         sku_code=sku_code,
         name=name or sku_code,
@@ -147,6 +150,7 @@ async def create_sku(
 
 
 async def save_artifact(db: AsyncSession, sku_id: str, stage: int, file_path: str) -> SkuArtifact:
+    """把 Stage 产物登记到数据库，方便运营页回看每一步的中间结果。"""
     art = SkuArtifact(sku_id=sku_id, stage=stage, file_path=normalize_stored_path(file_path))
     db.add(art)
     await db.flush()
@@ -154,6 +158,7 @@ async def save_artifact(db: AsyncSession, sku_id: str, stage: int, file_path: st
 
 
 async def sku_to_dict(sku: Sku, artifacts: list[SkuArtifact] | None = None) -> dict:
+    """把 ORM SKU 转成前端可直接消费的字典结构。"""
     return {
         "id": sku.id,
         "sku_code": sku.sku_code,

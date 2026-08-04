@@ -37,6 +37,7 @@ async def sku_generation_lock(sku_id: str):
 
 
 async def get_running_job_for_sku(db: AsyncSession, sku_id: str) -> GenerationJob | None:
+    """取某个 SKU 当前仍在运行中的任务，用于避免重复启动同一条流水线。"""
     result = await db.execute(
         select(GenerationJob)
         .where(GenerationJob.sku_id == sku_id, GenerationJob.status == "running")

@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
+# 旧版 PDF 处理方式保留：_extract_pdf 仍作为兼容回退，不删除。
+# 新版结构感知解析器位于 app.rag.pdf_structured_parser。
+
 
 def extract_text(filename: str, content: bytes) -> str:
     ext = Path(filename).suffix.lower()
