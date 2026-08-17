@@ -1,11 +1,9 @@
 """AI 客服消息处理：意图路由、商品介绍、试穿、发图识货与 LangGraph 兜底。
 
 文本消息路由优先级（由高到低）：
-  1. 试穿关键词 → start_tryon_for_sku
-  2. 商品介绍 → build_product_intro_*
-  3. 浏览目录 → build_catalog
-  4. FAQ 关键词 → RagService
-  5. LangGraph 闲聊（cs_graph）
+  1. 已有试穿业务动作 → start_tryon_for_sku
+  2. 明确商品介绍 → build_product_intro_*
+  3. 其余文本 → LangGraph Tool Calling Agent（商品 / FAQ / 档案按需调用）
 
 图文消息：dHash 精确匹配 → 相似款视觉匹配 → 回退文本路由。
 返回格式统一为 {"reply": str, "metadata": dict}，metadata.type 驱动前端卡片渲染。
@@ -102,10 +100,16 @@ async def find_sku_from_context(db: AsyncSession, session_id: str) -> Sku | None
     return None
 
 
-async def invoke_cs_graph(state: dict, config: dict) -> dict:
-    """在线程池中执行 LangGraph，避免阻塞 asyncio 事件循环。"""
+async def invoke_cs_graph(
+    state: dict, config: dict, *, db: AsyncSession, user_id: str
+) -> dict:
+    """异步执行 Agent Graph，并注入不对 LLM 暴露的可信请求上下文。"""
     graph = get_cs_graph()
-    return await asyncio.to_thread(graph.invoke, state, config)
+    return await graph.ainvoke(
+        state,
+        config,
+        context={"db": db, "db_lock": asyncio.Lock(), "user_id": user_id},
+    )
 
 
 async def find_sku_by_text(db: AsyncSession, text: str) -> Sku | None:
@@ -283,7 +287,7 @@ async def introduce_product(db: AsyncSession, session_id: str, user_id: str, sku
 async def process_chat_message(
     db: AsyncSession, session_id: str, user_id: str, content: str, *, skip_user_save: bool = False
 ) -> dict:
-    """处理纯文本消息，按关键词优先级路由到试穿/介绍/目录/FAQ/LangGraph。"""
+    """处理纯文本消息；保留专用业务动作，其余请求交给 Tool Calling Agent。"""
     session = await db.get(ChatSession, session_id)
     if session and session.title == "新的对话":
         session.title = content[:20] + ("..." if len(content) > 20 else "")
@@ -301,10 +305,9 @@ async def process_chat_message(
             )
 
     intro_kw = ("介绍一下", "介绍", "这个商品")
-    sku_in_text = await find_sku_by_text(db, content)
-    wants_intro = any(k in content for k in intro_kw) or (("这款" in content or "这件" in content) and sku_in_text)
+    wants_intro = any(k in content for k in intro_kw) or "这款" in content or "这件" in content
     if wants_intro:
-        sku = sku_in_text
+        sku = await find_sku_by_text(db, content)
         if sku:
             profile = await get_user_profile(db, user_id)
             body = resolve_user_body(profile, sku)
@@ -313,39 +316,7 @@ async def process_chat_message(
             await save_message(db, session_id, "assistant", reply, metadata=meta)
             return {"reply": reply, "metadata": meta}
 
-    browse_exact = ("有哪些商品", "有什么商品", "店里有什么", "店铺商品", "女装有哪些", "衣服有哪些", "商品列表", "全部商品")
-    browse_partial = ("裤子推荐", "有什么裤子", "推荐裤子", "有哪些裤子", "男装有哪些", "有什么推荐")
-    if any(k in content for k in browse_exact) or any(k in content for k in browse_partial):
-        cat = await build_catalog(db)
-        lines = [f"亲亲，店里目前有 **{cat['total']}** 款商品哦～"]
-        for g in cat["categories"][:8]:
-            names = "、".join(i["name"] for i in g["items"][:4])
-            lines.append(f"· **{g['name']}**（{g['count']}款）：{names}")
-        lines.append("\n右侧可浏览商品图，点击即可咨询；也可直接发商品图片给我识别～")
-        reply = "\n".join(lines)
-        meta = {
-            "type": "catalog",  # 前端展示类目摘要，引导用户去右侧面板浏览
-            "categories": [{"name": g["name"], "count": g["count"]} for g in cat["categories"]],
-            "actions": [
-                {"type": "message", "label": "虚拟试穿效果图", "text": "我想试穿这件衣服"},
-                {"type": "message", "label": "发货查询", "text": "几天发货？"},
-            ],
-        }
-        await save_message(db, session_id, "assistant", reply, metadata=meta)
-        return {"reply": reply, "metadata": meta}
-
-    faq_kw = ("退货", "退换", "政策", "发货", "物流", "几天", "运费", "保修", "售后", "尺码表", "包邮", "换货", "退款")
-    if any(k in content for k in faq_kw):
-        from app.rag.rag_service import RagService
-
-        answer = await RagService().aquery(content)
-        if "暂未找到相关知识库" not in answer:
-            meta = {"type": "faq"}
-            await save_message(db, session_id, "assistant", answer, metadata=meta)
-            return {"reply": answer, "metadata": meta}
-
     history = await get_history(db, session_id)
-    profile = await get_user_profile(db, user_id)
     messages = []
     for m in history:
         if m.role in ("user", "human"):
@@ -357,17 +328,12 @@ async def process_chat_message(
     state = {
         "thread_id": session_id,
         "messages": messages,
-        "user_profile": {
-            "height_cm": profile.height_cm if profile else None,
-            "weight_kg": profile.weight_kg if profile else None,
-        },
     }
-    result = await invoke_cs_graph(state, config)
-    reply = result.get("reply_text", "抱歉，我暂时无法回答。")
-
-    if result.get("user_profile"):
-        p = result["user_profile"]
-        await upsert_profile(db, user_id, p.get("height_cm"), p.get("weight_kg"))
+    result = await invoke_cs_graph(state, config, db=db, user_id=user_id)
+    final_message = result.get("messages", [])[-1] if result.get("messages") else None
+    reply = final_message.content if final_message and final_message.content else "抱歉，我暂时无法回答。"
+    if not isinstance(reply, str):
+        reply = str(reply)
 
     await save_message(db, session_id, "assistant", reply, metadata={"type": "text"})
     return {"reply": reply, "metadata": {"type": "text"}}
